@@ -365,12 +365,13 @@
     .frente-topo {
       background-color: var(--vermelho-escuro);
       min-height: 41%;
-      padding: 8px 16px;
+      padding: 8px 28px 8px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
       gap: 3px;
+      position: relative;
       z-index: 2;
     }
 
@@ -427,16 +428,22 @@
     }
 
     .selo-emergencia {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
       font-family: 'Montserrat', sans-serif;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.6px;
       color: var(--dourado-texto);
       border: 1px solid rgba(245, 201, 107, 0.55);
-      padding: 1px 6px;
+      padding: 5px 2px;
       border-radius: 999px;
       text-transform: uppercase;
-      line-height: 1.2;
+      line-height: 1.1;
+      text-align: center;
     }
 
     .frente-base {
@@ -952,13 +959,15 @@
       }
 
       .frente-topo {
-        padding: 2mm 3.8mm;
+        padding: 2mm 6.8mm 2mm 3.8mm;
         gap: 0.7mm;
       }
 
       .selo-emergencia {
-        font-size: 6.3px;
-        padding: 0.3mm 1.5mm;
+        top: 1.6mm;
+        right: 1.6mm;
+        font-size: 5.5px;
+        padding: 1.3mm 0.5mm;
       }
 
       .sirene {
