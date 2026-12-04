@@ -365,7 +365,7 @@
     .frente-topo {
       background-color: var(--vermelho-escuro);
       min-height: 41%;
-      padding: 8px 16px;
+      padding: 8px 28px 8px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -959,8 +959,15 @@
       }
 
       .frente-topo {
-        padding: 2mm 3.8mm;
+        padding: 2mm 6.8mm 2mm 3.8mm;
         gap: 0.7mm;
+      }
+
+      .selo-emergencia {
+        top: 1.6mm;
+        right: 1.6mm;
+        font-size: 5.5px;
+        padding: 1.3mm 0.5mm;
       }
 
       .sirene {
@@ -1127,19 +1134,24 @@
         <span class="atalho-grupo-label">Duplas</span>
         <div class="atalhos-pet">
           <button type="button" data-tipo="2-cachorros"
-            onclick="aplicarPreset('2-cachorros', 'MEUS CACHORROS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐶 2 Cachorros</button>
+            onclick="aplicarPreset('2-cachorros', 'MEUS CACHORROS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐶 2
+            Cachorros</button>
           <button type="button" data-tipo="2-gatos"
             onclick="aplicarPreset('2-gatos', 'MEUS GATOS', 'ESTÃO SOZINHOS EM CASA!')">🐱🐱 2 Gatos</button>
           <button type="button" data-tipo="2-passaros"
             onclick="aplicarPreset('2-passaros', 'MEUS PÁSSAROS', 'ESTÃO SOZINHOS EM CASA!')">🐦🐦 2 Pássaros</button>
           <button type="button" data-tipo="2-porquinhos"
-            onclick="aplicarPreset('2-porquinhos', 'MEUS PORQUINHOS', 'ESTÃO SOZINHOS EM CASA!')">🐹🐹 2 Porquinhos</button>
+            onclick="aplicarPreset('2-porquinhos', 'MEUS PORQUINHOS', 'ESTÃO SOZINHOS EM CASA!')">🐹🐹 2
+            Porquinhos</button>
           <button type="button" data-tipo="cachorro-gato"
-            onclick="aplicarPreset('cachorro-gato', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐱 Cachorro e Gato</button>
+            onclick="aplicarPreset('cachorro-gato', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐱 Cachorro e
+            Gato</button>
           <button type="button" data-tipo="cachorro-passaro"
-            onclick="aplicarPreset('cachorro-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐦 Cachorro e Pássaro</button>
+            onclick="aplicarPreset('cachorro-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐦 Cachorro e
+            Pássaro</button>
           <button type="button" data-tipo="gato-passaro"
-            onclick="aplicarPreset('gato-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐱🐦 Gato e Pássaro</button>
+            onclick="aplicarPreset('gato-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐱🐦 Gato e
+            Pássaro</button>
         </div>
       </div>
 
@@ -1147,7 +1159,8 @@
         <span class="atalho-grupo-label">Grupo</span>
         <div class="atalhos-pet">
           <button type="button" data-tipo="varios-pets"
-            onclick="aplicarPreset('varios-pets', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐾 Todos os Animais</button>
+            onclick="aplicarPreset('varios-pets', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐾 Todos os
+            Animais</button>
         </div>
       </div>
     </div>
@@ -1205,13 +1218,15 @@
     </div>
 
     <p class="dica-dobra">
-      <strong>2. Tamanho exato de cada lado: 8,56 cm × 5,4 cm.</strong> Ao imprimir ou salvar em PDF, mantenha a escala em
+      <strong>2. Tamanho exato de cada lado: 8,56 cm × 5,4 cm.</strong> Ao imprimir ou salvar em PDF, mantenha a escala
+      em
       <strong>100% (Tamanho real)</strong> e <strong>Gráficos de segundo plano</strong> ativados.
     </p>
 
     <div class="acoes-painel">
       <button type="button" class="btn-secundario" onclick="resetarFrente()">Resetar frente</button>
       <button type="button" class="btn-secundario" onclick="limparCamposPreenchidos()">Limpar campos do verso</button>
+      <button type="button" id="btnBaixarImagem" class="btn-secundario" onclick="baixarImagemCartao()">🖼️ Baixar Imagem (PNG)</button>
       <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar PDF (8,56 × 5,4 cm cada
         lado)</button>
     </div>
@@ -1224,6 +1239,7 @@
     <!-- FRENTE -->
     <div class="cartao frente">
       <div class="frente-topo">
+        <span class="selo-emergencia">EMERGÊNCIA PET</span>
         <div class="titulo-linha">
           <svg class="sirene" aria-hidden="true" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 46V28C18 20.268 24.268 14 32 14C39.732 14 46 20.268 46 28V46H18Z" fill="#D92B2B" />
@@ -1252,225 +1268,292 @@
           <img id="imgPet" class="ilustracao-pets-img" alt="Ilustração do animal" style="display: none;">
 
           <!-- 1. 1 Cachorro -->
-          <svg id="svg-1-cachorro" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M104 82C116 81 122 70 118 61" stroke="#2D231E" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M48 64C44 74 44 86 48 92H100C104 86 104 74 100 64C95 57 53 57 48 64Z" fill="#2D231E" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <ellipse cx="74" cy="77" rx="15" ry="12" fill="#D9A77A"/>
-            <path d="M44 26C31 28 26 44 31 55C34 60 41 58 44 50Z" fill="#1E1714" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M104 26C117 28 122 44 117 55C114 60 107 58 104 50Z" fill="#1E1714" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M43 38C43 21 56 14 74 14C92 14 105 21 105 38C105 52 93 61 74 61C55 61 43 52 43 38Z" fill="#2D231E" stroke="#1E1714" stroke-width="2"/>
-            <ellipse cx="59" cy="29" rx="4.8" ry="3.4" transform="rotate(-10 59 29)" fill="#D9A77A"/>
-            <ellipse cx="89" cy="29" rx="4.8" ry="3.4" transform="rotate(10 89 29)" fill="#D9A77A"/>
-            <path d="M55 46C55 39 63 36 74 36C85 36 93 39 93 46C93 54 84 59 74 59C64 59 55 54 55 46Z" fill="#E6BE96" stroke="#1E1714" stroke-width="1.6"/>
-            <circle cx="59.5" cy="37" r="4.6" fill="#1E1714"/>
-            <circle cx="88.5" cy="37" r="4.6" fill="#1E1714"/>
-            <circle cx="61" cy="35.3" r="1.6" fill="#FFFFFF"/>
-            <circle cx="90" cy="35.3" r="1.6" fill="#FFFFFF"/>
-            <circle cx="58.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6"/>
-            <circle cx="87.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6"/>
-            <path d="M68.5 41.5C68.5 39.5 79.5 39.5 79.5 41.5C79.5 44 76 46 74 46C72 46 68.5 44 68.5 41.5Z" fill="#1E1714"/>
-            <path d="M66.5 49.5C69 52.5 72.5 52.5 74 49.5C75.5 52.5 79 52.5 81.5 49.5" stroke="#1E1714" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M70 51.2C70 56.5 78 56.5 78 51.2Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.4"/>
-            <path d="M52 60C64 65 84 65 96 60" stroke="#2D7DA6" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="74" cy="65.5" r="4.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.4"/>
-            <path d="M53 76C53 73 65 73 65 76V90C65 92 63 93 59 93C55 93 53 92 53 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.8"/>
-            <path d="M83 76C83 73 95 73 95 76V90C95 92 93 93 89 93C85 93 83 92 83 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.8"/>
+          <svg id="svg-1-cachorro" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M104 82C116 81 122 70 118 61" stroke="#2D231E" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M48 64C44 74 44 86 48 92H100C104 86 104 74 100 64C95 57 53 57 48 64Z" fill="#2D231E"
+              stroke="#1E1714" stroke-width="2" stroke-linejoin="round" />
+            <ellipse cx="74" cy="77" rx="15" ry="12" fill="#D9A77A" />
+            <path d="M44 26C31 28 26 44 31 55C34 60 41 58 44 50Z" fill="#1E1714" stroke="#1E1714" stroke-width="2"
+              stroke-linejoin="round" />
+            <path d="M104 26C117 28 122 44 117 55C114 60 107 58 104 50Z" fill="#1E1714" stroke="#1E1714"
+              stroke-width="2" stroke-linejoin="round" />
+            <path d="M43 38C43 21 56 14 74 14C92 14 105 21 105 38C105 52 93 61 74 61C55 61 43 52 43 38Z" fill="#2D231E"
+              stroke="#1E1714" stroke-width="2" />
+            <ellipse cx="59" cy="29" rx="4.8" ry="3.4" transform="rotate(-10 59 29)" fill="#D9A77A" />
+            <ellipse cx="89" cy="29" rx="4.8" ry="3.4" transform="rotate(10 89 29)" fill="#D9A77A" />
+            <path d="M55 46C55 39 63 36 74 36C85 36 93 39 93 46C93 54 84 59 74 59C64 59 55 54 55 46Z" fill="#E6BE96"
+              stroke="#1E1714" stroke-width="1.6" />
+            <circle cx="59.5" cy="37" r="4.6" fill="#1E1714" />
+            <circle cx="88.5" cy="37" r="4.6" fill="#1E1714" />
+            <circle cx="61" cy="35.3" r="1.6" fill="#FFFFFF" />
+            <circle cx="90" cy="35.3" r="1.6" fill="#FFFFFF" />
+            <circle cx="58.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6" />
+            <circle cx="87.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6" />
+            <path d="M68.5 41.5C68.5 39.5 79.5 39.5 79.5 41.5C79.5 44 76 46 74 46C72 46 68.5 44 68.5 41.5Z"
+              fill="#1E1714" />
+            <path d="M66.5 49.5C69 52.5 72.5 52.5 74 49.5C75.5 52.5 79 52.5 81.5 49.5" stroke="#1E1714"
+              stroke-width="1.8" stroke-linecap="round" />
+            <path d="M70 51.2C70 56.5 78 56.5 78 51.2Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.4" />
+            <path d="M52 60C64 65 84 65 96 60" stroke="#2D7DA6" stroke-width="5" stroke-linecap="round" />
+            <circle cx="74" cy="65.5" r="4.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.4" />
+            <path d="M53 76C53 73 65 73 65 76V90C65 92 63 93 59 93C55 93 53 92 53 90Z" fill="#D9A77A" stroke="#1E1714"
+              stroke-width="1.8" />
+            <path d="M83 76C83 73 95 73 95 76V90C95 92 93 93 89 93C85 93 83 92 83 90Z" fill="#D9A77A" stroke="#1E1714"
+              stroke-width="1.8" />
           </svg>
 
           <!-- 2. 2 Cachorros -->
-          <svg id="svg-2-cachorros" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 82C11 80 9 72 13 65" stroke="#B87D52" stroke-width="5" stroke-linecap="round"/>
-            <path d="M21 63C18 72 18 85 22 92H60C64 85 64 72 61 63Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="41" cy="77" rx="11" ry="10" fill="#ECC7A1"/>
-            <path d="M20 34C11 36 8 49 12 57C14 61 19 59 21 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M62 34C71 36 74 49 70 57C68 61 63 59 61 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.9"/>
-            <ellipse cx="41" cy="49" rx="13" ry="9" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.4"/>
-            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714"/>
-            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714"/>
-            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
-            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
-            <ellipse cx="41" cy="45.5" rx="4" ry="2.6" fill="#1E1714"/>
-            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M25 61C34 65 48 65 57 61" stroke="#C82828" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
-            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.7"/>
-            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.7"/>
+          <svg id="svg-2-cachorros" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 82C11 80 9 72 13 65" stroke="#B87D52" stroke-width="5" stroke-linecap="round" />
+            <path d="M21 63C18 72 18 85 22 92H60C64 85 64 72 61 63Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.9"
+              stroke-linejoin="round" />
+            <ellipse cx="41" cy="77" rx="11" ry="10" fill="#ECC7A1" />
+            <path d="M20 34C11 36 8 49 12 57C14 61 19 59 21 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M62 34C71 36 74 49 70 57C68 61 63 59 61 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#C98E60"
+              stroke="#1E1714" stroke-width="1.9" />
+            <ellipse cx="41" cy="49" rx="13" ry="9" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.4" />
+            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714" />
+            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714" />
+            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF" />
+            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF" />
+            <ellipse cx="41" cy="45.5" rx="4" ry="2.6" fill="#1E1714" />
+            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M25 61C34 65 48 65 57 61" stroke="#C82828" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2" />
+            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#ECC7A1" stroke="#1E1714"
+              stroke-width="1.7" />
+            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#ECC7A1" stroke="#1E1714"
+              stroke-width="1.7" />
 
-            <path d="M128 82C135 80 137 72 133 65" stroke="#362C27" stroke-width="5" stroke-linecap="round"/>
-            <path d="M88 66C85 74 85 86 89 92H125C129 86 129 74 126 66Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="107" cy="79" rx="10" ry="9" fill="#D9A77A"/>
-            <path d="M86 38C78 40 75 52 79 59C81 63 85 61 87 55Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M128 38C136 40 139 52 135 59C133 63 129 61 127 55Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M86 46C86 33 95 29 107 29C119 29 128 33 128 46C128 57 119 64 107 64C95 64 86 57 86 46Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9"/>
-            <ellipse cx="97" cy="39" rx="3.4" ry="2.4" fill="#D9A77A"/>
-            <ellipse cx="117" cy="39" rx="3.4" ry="2.4" fill="#D9A77A"/>
-            <ellipse cx="107" cy="53" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4"/>
-            <circle cx="97.5" cy="45.5" r="3.4" fill="#1E1714"/>
-            <circle cx="116.5" cy="45.5" r="3.4" fill="#1E1714"/>
-            <circle cx="98.7" cy="44.2" r="1.2" fill="#FFFFFF"/>
-            <circle cx="117.7" cy="44.2" r="1.2" fill="#FFFFFF"/>
-            <ellipse cx="107" cy="49.5" rx="3.8" ry="2.5" fill="#1E1714"/>
-            <path d="M102 55C104.5 57.5 109.5 57.5 112 55" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M91 64C100 68 114 68 123 64" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="107" cy="68" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
-            <path d="M92 78C92 75 101 75 101 78V90C101 92 99 93 96.5 93C94 93 92 92 92 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
-            <path d="M113 78C113 75 122 75 122 78V90C122 92 120 93 117.5 93C115 93 113 92 113 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+            <path d="M128 82C135 80 137 72 133 65" stroke="#362C27" stroke-width="5" stroke-linecap="round" />
+            <path d="M88 66C85 74 85 86 89 92H125C129 86 129 74 126 66Z" fill="#362C27" stroke="#1E1714"
+              stroke-width="1.9" stroke-linejoin="round" />
+            <ellipse cx="107" cy="79" rx="10" ry="9" fill="#D9A77A" />
+            <path d="M86 38C78 40 75 52 79 59C81 63 85 61 87 55Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M128 38C136 40 139 52 135 59C133 63 129 61 127 55Z" fill="#1E1714" stroke="#1E1714"
+              stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M86 46C86 33 95 29 107 29C119 29 128 33 128 46C128 57 119 64 107 64C95 64 86 57 86 46Z"
+              fill="#362C27" stroke="#1E1714" stroke-width="1.9" />
+            <ellipse cx="97" cy="39" rx="3.4" ry="2.4" fill="#D9A77A" />
+            <ellipse cx="117" cy="39" rx="3.4" ry="2.4" fill="#D9A77A" />
+            <ellipse cx="107" cy="53" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4" />
+            <circle cx="97.5" cy="45.5" r="3.4" fill="#1E1714" />
+            <circle cx="116.5" cy="45.5" r="3.4" fill="#1E1714" />
+            <circle cx="98.7" cy="44.2" r="1.2" fill="#FFFFFF" />
+            <circle cx="117.7" cy="44.2" r="1.2" fill="#FFFFFF" />
+            <ellipse cx="107" cy="49.5" rx="3.8" ry="2.5" fill="#1E1714" />
+            <path d="M102 55C104.5 57.5 109.5 57.5 112 55" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M91 64C100 68 114 68 123 64" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="107" cy="68" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2" />
+            <path d="M92 78C92 75 101 75 101 78V90C101 92 99 93 96.5 93C94 93 92 92 92 90Z" fill="#D9A77A"
+              stroke="#1E1714" stroke-width="1.7" />
+            <path d="M113 78C113 75 122 75 122 78V90C122 92 120 93 117.5 93C115 93 113 92 113 90Z" fill="#D9A77A"
+              stroke="#1E1714" stroke-width="1.7" />
           </svg>
 
           <!-- 3. 1 Gato -->
-          <svg id="svg-1-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#1E1714" stroke-width="9" stroke-linecap="round"/>
-            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#FFF6E8" stroke-width="5.2" stroke-linecap="round"/>
-            <path d="M49 62C44 72 45 85 50 92H98C103 85 104 72 99 62Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <ellipse cx="74" cy="76" rx="13" ry="11" fill="#FFFFFF"/>
-            <path d="M44 33L39 12L60 22Z" fill="#F2A65A" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M46 30L43 18L55 24Z" fill="#F6B4C0"/>
-            <path d="M104 33L109 12L88 22Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M102 30L105 18L93 24Z" fill="#F6B4C0"/>
-            <path d="M40 40C40 25 54 19 74 19C94 19 108 25 108 40C108 54 94 63 74 63C54 63 40 54 40 40Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2"/>
-            <path d="M42 36C43 24 55 20 66 20C62 29 53 35 42 36Z" fill="#F2A65A" opacity="0.9"/>
-            <ellipse cx="52" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55"/>
-            <ellipse cx="96" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55"/>
-            <circle cx="58" cy="41" r="6" fill="#4E9460"/>
-            <circle cx="90" cy="41" r="6" fill="#4E9460"/>
-            <ellipse cx="58" cy="41" rx="2.7" ry="4.2" fill="#1E1714"/>
-            <ellipse cx="90" cy="41" rx="2.7" ry="4.2" fill="#1E1714"/>
-            <circle cx="59.8" cy="39.2" r="1.6" fill="#FFFFFF"/>
-            <circle cx="91.8" cy="39.2" r="1.6" fill="#FFFFFF"/>
-            <path d="M71 46.5H77L74 50Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M68 52C70.5 54.5 73.5 54 74 51C74.5 54 77.5 54.5 80 52" stroke="#1E1714" stroke-width="1.7" stroke-linecap="round"/>
-            <path d="M26 42L42 44M26 48L42 48M122 42L106 44M122 48L106 48" stroke="#1E1714" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M53 62C65 66 83 66 95 62" stroke="#A81010" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="74" cy="66.5" r="3.4" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
-            <path d="M55 77C55 74 66 74 66 77V90C66 92 64 93 60.5 93C57 93 55 92 55 90Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="1.8"/>
-            <path d="M82 77C82 74 93 74 93 77V90C93 92 91 93 87.5 93C84 93 82 92 82 90Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="1.8"/>
+          <svg id="svg-1-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#1E1714" stroke-width="9"
+              stroke-linecap="round" />
+            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#FFF6E8" stroke-width="5.2"
+              stroke-linecap="round" />
+            <path d="M49 62C44 72 45 85 50 92H98C103 85 104 72 99 62Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2"
+              stroke-linejoin="round" />
+            <ellipse cx="74" cy="76" rx="13" ry="11" fill="#FFFFFF" />
+            <path d="M44 33L39 12L60 22Z" fill="#F2A65A" stroke="#1E1714" stroke-width="2" stroke-linejoin="round" />
+            <path d="M46 30L43 18L55 24Z" fill="#F6B4C0" />
+            <path d="M104 33L109 12L88 22Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2" stroke-linejoin="round" />
+            <path d="M102 30L105 18L93 24Z" fill="#F6B4C0" />
+            <path d="M40 40C40 25 54 19 74 19C94 19 108 25 108 40C108 54 94 63 74 63C54 63 40 54 40 40Z" fill="#FFF6E8"
+              stroke="#1E1714" stroke-width="2" />
+            <path d="M42 36C43 24 55 20 66 20C62 29 53 35 42 36Z" fill="#F2A65A" opacity="0.9" />
+            <ellipse cx="52" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55" />
+            <ellipse cx="96" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55" />
+            <circle cx="58" cy="41" r="6" fill="#4E9460" />
+            <circle cx="90" cy="41" r="6" fill="#4E9460" />
+            <ellipse cx="58" cy="41" rx="2.7" ry="4.2" fill="#1E1714" />
+            <ellipse cx="90" cy="41" rx="2.7" ry="4.2" fill="#1E1714" />
+            <circle cx="59.8" cy="39.2" r="1.6" fill="#FFFFFF" />
+            <circle cx="91.8" cy="39.2" r="1.6" fill="#FFFFFF" />
+            <path d="M71 46.5H77L74 50Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M68 52C70.5 54.5 73.5 54 74 51C74.5 54 77.5 54.5 80 52" stroke="#1E1714" stroke-width="1.7"
+              stroke-linecap="round" />
+            <path d="M26 42L42 44M26 48L42 48M122 42L106 44M122 48L106 48" stroke="#1E1714" stroke-width="1.5"
+              stroke-linecap="round" />
+            <path d="M53 62C65 66 83 66 95 62" stroke="#A81010" stroke-width="4" stroke-linecap="round" />
+            <circle cx="74" cy="66.5" r="3.4" fill="#E5B869" stroke="#1E1714" stroke-width="1.2" />
+            <path d="M55 77C55 74 66 74 66 77V90C66 92 64 93 60.5 93C57 93 55 92 55 90Z" fill="#FFF6E8" stroke="#1E1714"
+              stroke-width="1.8" />
+            <path d="M82 77C82 74 93 74 93 77V90C93 92 91 93 87.5 93C84 93 82 92 82 90Z" fill="#FFF6E8" stroke="#1E1714"
+              stroke-width="1.8" />
           </svg>
 
           <!-- 4. 2 Gatos -->
-          <svg id="svg-2-gatos" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 84C13 84 10 74 14 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round"/>
-            <path d="M23 62C20 71 20 84 24 92H59C63 84 63 71 60 62Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="41.5" cy="76" rx="10" ry="9" fill="#FFF3DF"/>
-            <path d="M21 36L17 18L33 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M62 36L66 18L50 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M18 44C18 30 28 25 41.5 25C55 25 65 30 65 44C65 55 55 62 41.5 62C28 62 18 55 18 44Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9"/>
-            <path d="M38 26V31M41.5 25.5V32M45 26V31" stroke="#C87528" stroke-width="1.6" stroke-linecap="round"/>
-            <ellipse cx="41.5" cy="49" rx="11" ry="7.5" fill="#FFF3DF"/>
-            <circle cx="32" cy="41.5" r="4" fill="#4E9460"/>
-            <circle cx="51" cy="41.5" r="4" fill="#4E9460"/>
-            <ellipse cx="32" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <ellipse cx="51" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <circle cx="33.1" cy="40.3" r="1.1" fill="#FFFFFF"/>
-            <circle cx="52.1" cy="40.3" r="1.1" fill="#FFFFFF"/>
-            <path d="M39 46H44L41.5 48.8Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1"/>
-            <path d="M10 43L20 44.5M10 48L20 48M63 43L72 44.5M63 48L72 48" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M27 77C27 74 35 74 35 77V90C35 92 33 93 31 93C29 93 27 92 27 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
-            <path d="M48 77C48 74 56 74 56 77V90C56 92 54 93 52 93C50 93 48 92 48 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+          <svg id="svg-2-gatos" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 84C13 84 10 74 14 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round" />
+            <path d="M23 62C20 71 20 84 24 92H59C63 84 63 71 60 62Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9"
+              stroke-linejoin="round" />
+            <ellipse cx="41.5" cy="76" rx="10" ry="9" fill="#FFF3DF" />
+            <path d="M21 36L17 18L33 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M62 36L66 18L50 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M18 44C18 30 28 25 41.5 25C55 25 65 30 65 44C65 55 55 62 41.5 62C28 62 18 55 18 44Z" fill="#F0A14A"
+              stroke="#1E1714" stroke-width="1.9" />
+            <path d="M38 26V31M41.5 25.5V32M45 26V31" stroke="#C87528" stroke-width="1.6" stroke-linecap="round" />
+            <ellipse cx="41.5" cy="49" rx="11" ry="7.5" fill="#FFF3DF" />
+            <circle cx="32" cy="41.5" r="4" fill="#4E9460" />
+            <circle cx="51" cy="41.5" r="4" fill="#4E9460" />
+            <ellipse cx="32" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <ellipse cx="51" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <circle cx="33.1" cy="40.3" r="1.1" fill="#FFFFFF" />
+            <circle cx="52.1" cy="40.3" r="1.1" fill="#FFFFFF" />
+            <path d="M39 46H44L41.5 48.8Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1" />
+            <path d="M10 43L20 44.5M10 48L20 48M63 43L72 44.5M63 48L72 48" stroke="#1E1714" stroke-width="1.4"
+              stroke-linecap="round" />
+            <path d="M27 77C27 74 35 74 35 77V90C35 92 33 93 31 93C29 93 27 92 27 90Z" fill="#FFF3DF" stroke="#1E1714"
+              stroke-width="1.6" />
+            <path d="M48 77C48 74 56 74 56 77V90C56 92 54 93 52 93C50 93 48 92 48 90Z" fill="#FFF3DF" stroke="#1E1714"
+              stroke-width="1.6" />
 
-            <path d="M126 84C135 84 138 74 134 66" stroke="#8C99AE" stroke-width="5" stroke-linecap="round"/>
-            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#EDF2F7"/>
-            <path d="M87 39L83 22L98 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M127 39L131 22L116 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.9"/>
-            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#EDF2F7"/>
-            <circle cx="97.5" cy="44.5" r="4" fill="#E3B94B"/>
-            <circle cx="116.5" cy="44.5" r="4" fill="#E3B94B"/>
-            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
-            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
-            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#F29CB0" stroke="#1E1714" stroke-width="1.1"/>
-            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#EDF2F7" stroke="#1E1714" stroke-width="1.6"/>
-            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#EDF2F7" stroke="#1E1714" stroke-width="1.6"/>
+            <path d="M126 84C135 84 138 74 134 66" stroke="#8C99AE" stroke-width="5" stroke-linecap="round" />
+            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#8C99AE" stroke="#1E1714"
+              stroke-width="1.9" stroke-linejoin="round" />
+            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#EDF2F7" />
+            <path d="M87 39L83 22L98 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M127 39L131 22L116 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z"
+              fill="#8C99AE" stroke="#1E1714" stroke-width="1.9" />
+            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#EDF2F7" />
+            <circle cx="97.5" cy="44.5" r="4" fill="#E3B94B" />
+            <circle cx="116.5" cy="44.5" r="4" fill="#E3B94B" />
+            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF" />
+            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF" />
+            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#F29CB0" stroke="#1E1714" stroke-width="1.1" />
+            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4"
+              stroke-linecap="round" />
+            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#EDF2F7"
+              stroke="#1E1714" stroke-width="1.6" />
+            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#EDF2F7"
+              stroke="#1E1714" stroke-width="1.6" />
           </svg>
 
           <!-- 5. Cachorro e Gato -->
-          <svg id="svg-cachorro-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M19 82C12 80 10 72 14 65" stroke="#362C27" stroke-width="5" stroke-linecap="round"/>
-            <path d="M22 63C19 72 19 85 23 92H59C63 85 63 72 60 63Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="41" cy="77" rx="10" ry="9" fill="#D9A77A"/>
-            <path d="M20 35C11 37 8 50 12 57C14 61 19 59 21 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M62 35C71 37 74 50 70 57C68 61 63 59 61 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9"/>
-            <ellipse cx="31" cy="35" rx="3.4" ry="2.4" fill="#D9A77A"/>
-            <ellipse cx="51" cy="35" rx="3.4" ry="2.4" fill="#D9A77A"/>
-            <ellipse cx="41" cy="49" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4"/>
-            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714"/>
-            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714"/>
-            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
-            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
-            <ellipse cx="41" cy="45.5" rx="3.8" ry="2.5" fill="#1E1714"/>
-            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M25 61C34 65 48 65 57 61" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round"/>
-            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
-            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
-            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+          <svg id="svg-cachorro-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 82C12 80 10 72 14 65" stroke="#362C27" stroke-width="5" stroke-linecap="round" />
+            <path d="M22 63C19 72 19 85 23 92H59C63 85 63 72 60 63Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9"
+              stroke-linejoin="round" />
+            <ellipse cx="41" cy="77" rx="10" ry="9" fill="#D9A77A" />
+            <path d="M20 35C11 37 8 50 12 57C14 61 19 59 21 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M62 35C71 37 74 50 70 57C68 61 63 59 61 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#362C27"
+              stroke="#1E1714" stroke-width="1.9" />
+            <ellipse cx="31" cy="35" rx="3.4" ry="2.4" fill="#D9A77A" />
+            <ellipse cx="51" cy="35" rx="3.4" ry="2.4" fill="#D9A77A" />
+            <ellipse cx="41" cy="49" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4" />
+            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714" />
+            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714" />
+            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF" />
+            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF" />
+            <ellipse cx="41" cy="45.5" rx="3.8" ry="2.5" fill="#1E1714" />
+            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M25 61C34 65 48 65 57 61" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2" />
+            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#D9A77A" stroke="#1E1714"
+              stroke-width="1.7" />
+            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#D9A77A" stroke="#1E1714"
+              stroke-width="1.7" />
 
-            <path d="M126 84C135 84 138 74 134 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round"/>
-            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
-            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#FFF3DF"/>
-            <path d="M87 39L83 22L98 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M127 39L131 22L116 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9"/>
-            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#FFF3DF"/>
-            <circle cx="97.5" cy="44.5" r="4" fill="#4E9460"/>
-            <circle cx="116.5" cy="44.5" r="4" fill="#4E9460"/>
-            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
-            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
-            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
-            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1"/>
-            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
-            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+            <path d="M126 84C135 84 138 74 134 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round" />
+            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#F0A14A" stroke="#1E1714"
+              stroke-width="1.9" stroke-linejoin="round" />
+            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#FFF3DF" />
+            <path d="M87 39L83 22L98 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M127 39L131 22L116 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z"
+              fill="#F0A14A" stroke="#1E1714" stroke-width="1.9" />
+            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#FFF3DF" />
+            <circle cx="97.5" cy="44.5" r="4" fill="#4E9460" />
+            <circle cx="116.5" cy="44.5" r="4" fill="#4E9460" />
+            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714" />
+            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF" />
+            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF" />
+            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1" />
+            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4"
+              stroke-linecap="round" />
+            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#FFF3DF"
+              stroke="#1E1714" stroke-width="1.6" />
+            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#FFF3DF"
+              stroke="#1E1714" stroke-width="1.6" />
           </svg>
 
           <!-- 6. Vários Animais: Cachorro, Gato, Tartaruga e Pássaro apoiados na borda -->
-          <svg id="svg-varios-pets" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 62C14 71 14 84 18 92H44C48 84 48 71 45 62Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <ellipse cx="31" cy="76" rx="8" ry="8" fill="#ECC7A1"/>
-            <path d="M14 40C7 42 5 52 9 58C11 61 15 59 16 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M48 40C55 42 57 52 53 58C51 61 47 59 46 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M14 47C14 36 21 32 31 32C41 32 48 36 48 47C48 56 41 62 31 62C21 62 14 56 14 47Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.8"/>
-            <ellipse cx="31" cy="52" rx="9.5" ry="6.5" fill="#ECC7A1"/>
-            <circle cx="24" cy="46" r="2.8" fill="#1E1714"/>
-            <circle cx="38" cy="46" r="2.8" fill="#1E1714"/>
-            <circle cx="25" cy="45" r="1" fill="#FFFFFF"/>
-            <circle cx="39" cy="45" r="1" fill="#FFFFFF"/>
-            <ellipse cx="31" cy="50" rx="3.2" ry="2" fill="#1E1714"/>
-            <path d="M27.5 54.5C29.5 56.5 32.5 56.5 34.5 54.5" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
+          <svg id="svg-varios-pets" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 62C14 71 14 84 18 92H44C48 84 48 71 45 62Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <ellipse cx="31" cy="76" rx="8" ry="8" fill="#ECC7A1" />
+            <path d="M14 40C7 42 5 52 9 58C11 61 15 59 16 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7"
+              stroke-linejoin="round" />
+            <path d="M48 40C55 42 57 52 53 58C51 61 47 59 46 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7"
+              stroke-linejoin="round" />
+            <path d="M14 47C14 36 21 32 31 32C41 32 48 36 48 47C48 56 41 62 31 62C21 62 14 56 14 47Z" fill="#C98E60"
+              stroke="#1E1714" stroke-width="1.8" />
+            <ellipse cx="31" cy="52" rx="9.5" ry="6.5" fill="#ECC7A1" />
+            <circle cx="24" cy="46" r="2.8" fill="#1E1714" />
+            <circle cx="38" cy="46" r="2.8" fill="#1E1714" />
+            <circle cx="25" cy="45" r="1" fill="#FFFFFF" />
+            <circle cx="39" cy="45" r="1" fill="#FFFFFF" />
+            <ellipse cx="31" cy="50" rx="3.2" ry="2" fill="#1E1714" />
+            <path d="M27.5 54.5C29.5 56.5 32.5 56.5 34.5 54.5" stroke="#1E1714" stroke-width="1.4"
+              stroke-linecap="round" />
 
-            <path d="M56 60C53 69 53 84 57 92H85C89 84 89 69 86 60Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
-            <ellipse cx="71" cy="75" rx="8.5" ry="9" fill="#FFF3DF"/>
-            <path d="M54 38L51 23L64 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M88 38L91 23L78 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
-            <path d="M52 44C52 33 60 29 71 29C82 29 90 33 90 44C90 54 82 60 71 60C60 60 52 54 52 44Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8"/>
-            <ellipse cx="71" cy="49" rx="9" ry="6" fill="#FFF3DF"/>
-            <circle cx="63.5" cy="42.5" r="3.2" fill="#4E9460"/>
-            <circle cx="78.5" cy="42.5" r="3.2" fill="#4E9460"/>
-            <ellipse cx="63.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714"/>
-            <ellipse cx="78.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714"/>
-            <circle cx="64.5" cy="41.5" r="0.9" fill="#FFFFFF"/>
-            <circle cx="79.5" cy="41.5" r="0.9" fill="#FFFFFF"/>
-            <path d="M69 46.5H73L71 49Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1"/>
+            <path d="M56 60C53 69 53 84 57 92H85C89 84 89 69 86 60Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8"
+              stroke-linejoin="round" />
+            <ellipse cx="71" cy="75" rx="8.5" ry="9" fill="#FFF3DF" />
+            <path d="M54 38L51 23L64 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M88 38L91 23L78 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M52 44C52 33 60 29 71 29C82 29 90 33 90 44C90 54 82 60 71 60C60 60 52 54 52 44Z" fill="#F0A14A"
+              stroke="#1E1714" stroke-width="1.8" />
+            <ellipse cx="71" cy="49" rx="9" ry="6" fill="#FFF3DF" />
+            <circle cx="63.5" cy="42.5" r="3.2" fill="#4E9460" />
+            <circle cx="78.5" cy="42.5" r="3.2" fill="#4E9460" />
+            <ellipse cx="63.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714" />
+            <ellipse cx="78.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714" />
+            <circle cx="64.5" cy="41.5" r="0.9" fill="#FFFFFF" />
+            <circle cx="79.5" cy="41.5" r="0.9" fill="#FFFFFF" />
+            <path d="M69 46.5H73L71 49Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1" />
 
-            <path d="M123 30L139 21L133 34Z" fill="#3B93C9" stroke="#1E1714" stroke-width="1.6" stroke-linejoin="round"/>
-            <ellipse cx="121" cy="24" rx="12" ry="9.5" fill="#5BC0EB" stroke="#1E1714" stroke-width="1.7"/>
-            <ellipse cx="118.5" cy="26.5" rx="6.5" ry="5" fill="#FFF6D6"/>
-            <path d="M132 22L139 24.5L132 27Z" fill="#F4A236" stroke="#1E1714" stroke-width="1.3" stroke-linejoin="round"/>
-            <circle cx="125.5" cy="21.5" r="2.1" fill="#1E1714"/>
-            <circle cx="126.2" cy="20.9" r="0.8" fill="#FFFFFF"/>
+            <path d="M123 30L139 21L133 34Z" fill="#3B93C9" stroke="#1E1714" stroke-width="1.6"
+              stroke-linejoin="round" />
+            <ellipse cx="121" cy="24" rx="12" ry="9.5" fill="#5BC0EB" stroke="#1E1714" stroke-width="1.7" />
+            <ellipse cx="118.5" cy="26.5" rx="6.5" ry="5" fill="#FFF6D6" />
+            <path d="M132 22L139 24.5L132 27Z" fill="#F4A236" stroke="#1E1714" stroke-width="1.3"
+              stroke-linejoin="round" />
+            <circle cx="125.5" cy="21.5" r="2.1" fill="#1E1714" />
+            <circle cx="126.2" cy="20.9" r="0.8" fill="#FFFFFF" />
 
-            <ellipse cx="103" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5"/>
-            <ellipse cx="123" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5"/>
-            <circle cx="131" cy="84" r="5.5" fill="#89BA77" stroke="#1E1714" stroke-width="1.6"/>
-            <circle cx="132.8" cy="82.6" r="1.4" fill="#1E1714"/>
-            <circle cx="133.2" cy="82.2" r="0.5" fill="#FFFFFF"/>
-            <path d="M94 88C94 74 121 74 121 88Z" fill="#5A8F4E" stroke="#1E1714" stroke-width="1.8"/>
-            <path d="M101 78L107.5 83L114 78M107.5 83V88" stroke="#355E2C" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="103" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5" />
+            <ellipse cx="123" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5" />
+            <circle cx="131" cy="84" r="5.5" fill="#89BA77" stroke="#1E1714" stroke-width="1.6" />
+            <circle cx="132.8" cy="82.6" r="1.4" fill="#1E1714" />
+            <circle cx="133.2" cy="82.2" r="0.5" fill="#FFFFFF" />
+            <path d="M94 88C94 74 121 74 121 88Z" fill="#5A8F4E" stroke="#1E1714" stroke-width="1.8" />
+            <path d="M101 78L107.5 83L114 78M107.5 83V88" stroke="#355E2C" stroke-width="1.4" stroke-linecap="round" />
           </svg>
         </div>
       </div>
@@ -1538,21 +1621,32 @@
             </div>
             <div class="campo-linha">
               <label for="tatiWhatsapp" class="icone-rede" title="WhatsApp">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+                </svg>
               </label>
               <input id="tatiWhatsapp" type="tel" aria-label="WhatsApp Tati Santi" value="(011) 97620-3443">
             </div>
             <div class="campo-linha">
               <label for="tatiInstagram" class="icone-rede" title="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
               </label>
               <input id="tatiInstagram" type="text" aria-label="Instagram Tati Santi" value="@tatisanti.petsitter">
             </div>
             <div class="campo-linha">
               <label for="tatiFacebook" class="icone-rede" title="Facebook">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
               </label>
-              <input id="tatiFacebook" type="text" aria-label="Facebook Tati Santi" value="Tati Santi - Cat Sitter | Pet Sitter">
+              <input id="tatiFacebook" type="text" aria-label="Facebook Tati Santi"
+                value="Tati Santi - Cat Sitter | Pet Sitter">
             </div>
           </div>
 
@@ -2046,6 +2140,80 @@
       if (digitos.length <= 6) return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
       if (digitos.length <= 10) return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
       return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+    }
+
+    function carregarHtml2Canvas() {
+      if (window.html2canvas) return Promise.resolve(window.html2canvas);
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.onload = () => resolve(window.html2canvas);
+        script.onerror = () => reject(new Error('Falha ao carregar biblioteca de imagem.'));
+        document.head.appendChild(script);
+      });
+    }
+
+    async function baixarImagemCartao() {
+      const btn = document.getElementById('btnBaixarImagem');
+      const folha = document.querySelector('.folha-cartao');
+      if (!folha) return;
+
+      btn.disabled = true;
+      anunciarStatus('Gerando imagem PNG em alta resolução...');
+
+      try {
+        const html2canvas = await carregarHtml2Canvas();
+        const canvas = await html2canvas(folha, {
+          scale: 3,
+          backgroundColor: '#ffffff',
+          useCORS: true,
+          logging: false,
+          onclone: (doc) => {
+            const cloneFolha = doc.querySelector('.folha-cartao');
+            if (!cloneFolha) return;
+            cloneFolha.style.padding = '10px';
+            cloneFolha.style.background = '#ffffff';
+            const seloDobra = cloneFolha.querySelector('.vinco-dobra span');
+            if (seloDobra) seloDobra.style.display = 'none';
+
+            cloneFolha.querySelectorAll('textarea, input').forEach((campo) => {
+              const div = doc.createElement('div');
+              const cs = doc.defaultView.getComputedStyle(campo);
+              div.textContent = campo.value || '';
+              div.style.cssText = cs.cssText;
+              div.style.height = 'auto';
+              div.style.minHeight = cs.height;
+              div.style.whiteSpace = campo.tagName === 'TEXTAREA' ? 'pre-wrap' : 'nowrap';
+              div.style.overflow = 'visible';
+              campo.parentNode.replaceChild(div, campo);
+            });
+          }
+        });
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            anunciarStatus('Não foi possível gerar a imagem.');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'cartao-emergencia-pet.png';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          anunciarStatus('Imagem PNG baixada com sucesso!');
+        }, 'image/png');
+      } catch (err) {
+        if (err && err.name === 'SecurityError') {
+          anunciarStatus('Abra pelo link do GitHub Pages (ou servidor local) para baixar em PNG.');
+        } else {
+          anunciarStatus('Erro ao gerar imagem. Verifique sua conexão e tente novamente.');
+        }
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function resetarFrente() {
