@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão de Emergência Pet (8,56 × 5,4 cm) - Tati Santi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@600;700&display=swap');
+
+    :root {
+      --vermelho-escuro: #a81010;
+      --dourado-texto: #f5c96b;
+      --creme-fundo: #fbf8f3;
+      --bege-borda: #e6d7c3;
+      --faixa-rodape: #f3ece2;
+      --texto-escuro: #1a1411;
+      --largura-cartao: 360px;
+      --altura-cartao: 227px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    body {
+      background-color: #e8e2dc;
+      font-family: 'Open Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px;
+      gap: 22px;
+      color: var(--texto-escuro);
+    }
+
+    /* Painel de Controle */
+    .painel-controle {
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .painel-controle h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: var(--vermelho-escuro);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .atalhos-grupos {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .atalho-grupo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .atalho-grupo-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #6b5b4f;
+      min-width: 72px;
+    }
+
+    .atalhos-pet {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .atalhos-pet button {
+      background: #f0ebe5;
+      border: 1px solid #d5c8b8;
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #333;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .atalhos-pet button:hover,
+    .atalhos-pet button.ativo {
+      background: var(--bege-borda);
+      border-color: var(--vermelho-escuro);
+    }
+
+    .input-personalizado {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .input-personalizado textarea {
+      flex: 1;
+      min-width: 240px;
+      min-height: 54px;
+      padding: 9px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 7px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    .controles-laterais {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-personalizado select,
+    .opcoes-extras textarea {
+      padding: 8px 11px;
+      border: 1.5px solid #ccc;
+      border-radius: 7px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .opcoes-extras {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      padding-top: 2px;
+    }
+
+    .opcoes-extras label.toggle-campo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opcoes-extras textarea {
+      width: 100%;
+      min-height: 48px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    .acoes-painel {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .btn-secundario {
+      background-color: #f3eee8;
+      color: var(--texto-escuro);
+      border: 1.5px solid #cbbba7;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secundario:hover {
+      background-color: #e5d8c7;
+    }
+
+    .btn-imprimir {
+      flex: 1;
+      min-width: 240px;
+      background-color: var(--vermelho-escuro);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-imprimir:hover {
+      background-color: #9c0c0c;
+    }
+
+    .dica-dobra {
+      font-size: 12.5px;
+      color: #4f4640;
+      line-height: 1.5;
+    }
+
+    /* Folha / Conjunto para dobrar */
+    .folha-cartao {
+      display: flex;
+      gap: 0;
+      align-items: stretch;
+      background: transparent;
+      padding: 6px 0;
+    }
+
+    .vinco-dobra {
+      width: 24px;
+      margin: 0 2px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 2px dashed #7a6a5e;
+      left: 11px;
+    }
+
+    .vinco-dobra span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 700;
+      color: #6b5b4f;
+      background: #e8e2dc;
+      padding: 6px 3px;
+      border-radius: 4px;
+      letter-spacing: 0.6px;
+      position: relative;
+      left: -11px;
+    }
+
+    /* Estilo base do cartão (8,56 × 5,4 cm) */
+    .cartao {
+      width: var(--largura-cartao);
+      height: var(--altura-cartao);
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      position: relative;
+      background-color: var(--creme-fundo);
+    }
+
+    /* --- FRENTE DO CARTÃO --- */
+    .frente {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frente-topo {
+      background-color: var(--vermelho-escuro);
+      min-height: 41%;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 3px;
+      z-index: 2;
+    }
+
+    .titulo-linha {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .sirene {
+      width: 23px;
+      height: 23px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .titulo-editavel {
+      font-family: 'Montserrat', sans-serif;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      min-height: 22px;
+      resize: none;
+      overflow: hidden;
+      outline: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .titulo-editavel:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    .subtitulo-editavel {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--dourado-texto);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      width: 100%;
+      outline: none;
+    }
+
+    .selo-emergencia {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: var(--dourado-texto);
+      border: 1px solid rgba(245, 201, 107, 0.55);
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .frente-base {
+      flex: 1;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    .frente-texto {
+      margin-top: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--texto-escuro);
+      line-height: 1.35;
+      max-width: 52%;
+      z-index: 2;
+    }
+
+    .ilustracao-pets-box {
+      position: absolute;
+      right: 8px;
+      top: 4px;
+      bottom: 4px;
+      width: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .mureta-apoio {
+      display: none;
+    }
+
+    .ilustracao-pets-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      padding-bottom: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ilustracao-pets-svg {
+      width: 100%;
+      height: 100%;
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pets-logo-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding-bottom: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pet-logo-item {
+      object-fit: contain;
+      display: block;
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
+    .montador-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #faf7f2;
+      border: 1px solid #e2d5c3;
+      border-radius: 8px;
+    }
+
+    .montador-titulo {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--vermelho-escuro);
+    }
+
+    .montador-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-pet {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d5c8b8;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chip-pet.ativo {
+      border-color: var(--vermelho-escuro);
+      background: #fdf3f3;
+    }
+
+    .chip-pet img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .chip-controles {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-controles button {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid #cbbba7;
+      background: #f3eee8;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .chip-controles button:hover {
+      background: var(--bege-borda);
+    }
+
+    .chip-qtd {
+      min-width: 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* --- VERSO DO CARTÃO --- */
+    .verso {
+      background-color: var(--bege-borda);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .verso-miolo {
+      background-color: var(--creme-fundo);
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .secao-contatos {
+      padding: 7px 14px 4px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      z-index: 2;
+    }
+
+    .verso-cabecalho {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: var(--vermelho-escuro);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 1px;
+    }
+
+    .contato-bloco {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 3.5px;
+      border-bottom: 1px dashed rgba(122, 9, 9, 0.14);
+    }
+
+    .contato-bloco:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .campo-linha {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .campo-linha label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--texto-escuro);
+      white-space: nowrap;
+      min-width: 58px;
+    }
+
+    .campo-linha input {
+      border: none;
+      border-bottom: 1px solid #594b43;
+      background: transparent;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #000;
+      width: 100%;
+      padding: 1px 3px;
+      outline: none;
+    }
+
+    .campo-linha input:focus {
+      background-color: rgba(229, 184, 105, 0.25);
+      border-bottom-color: var(--vermelho-escuro);
+    }
+
+    .nota-emergencia-linha {
+      display: none;
+      align-items: flex-start;
+    }
+
+    .nota-emergencia-linha.visivel {
+      display: flex;
+    }
+
+    .nota-emergencia-linha label {
+      padding-top: 1px;
+    }
+
+    .nota-textarea {
+      border: none;
+      border-bottom: 1px solid #594b43;
+      background: transparent;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 8.8px;
+      font-weight: 600;
+      color: #000;
+      width: 100%;
+      min-height: 22px;
+      line-height: 1.22;
+      padding: 0 2px;
+      resize: none;
+      overflow: hidden;
+      outline: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .nota-textarea:focus {
+      background-color: rgba(229, 184, 105, 0.25);
+      border-bottom-color: var(--vermelho-escuro);
+    }
+
+    .patinhas-topo {
+      position: absolute;
+      top: 5px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .pata-svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .divisor-petsitter {
+      width: 100%;
+      border-top: 1.5px solid var(--vermelho-escuro);
+      background-color: var(--faixa-rodape);
+      padding: 5.5px 12px 6.5px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .petsitter-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      min-width: 0;
+    }
+
+    .petsitter-cabecalho {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 1px;
+      flex-wrap: wrap;
+    }
+
+    .petsitter-cabecalho h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.8px;
+      font-weight: 800;
+      color: var(--vermelho-escuro);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .petsitter-subtitulo {
+      font-size: 8.3px;
+      font-weight: 700;
+      color: #5c4d42;
+    }
+
+    .petsitter-info .campo-linha label {
+      min-width: 50px;
+      font-size: 8.7px;
+      color: #3a302a;
+    }
+
+    .petsitter-info .campo-linha label.icone-rede {
+      min-width: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--vermelho-escuro);
+      align-self: center;
+    }
+
+    .petsitter-info .campo-linha label.icone-rede svg {
+      width: 10.5px;
+      height: 10.5px;
+      display: block;
+    }
+
+    .petsitter-info .campo-linha input {
+      font-size: 8.7px;
+      border-bottom: 1px solid rgba(74, 63, 58, 0.4);
+      padding: 0 2px;
+    }
+
+    .logo-box {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 7px;
+      border-left: 1px solid #cdbba6;
+    }
+
+    .logo-marca {
+      width: 82px;
+      height: 64px;
+      border-radius: 7px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 2px;
+      border: 1px solid #d5c4af;
+    }
+
+    .logo-fallback {
+      width: 82px;
+      height: 64px;
+      border-radius: 7px;
+      background: #ffffff;
+      border: 1px solid #d5c4af;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      text-align: center;
+    }
+
+    .logo-fallback strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      font-weight: 800;
+      color: var(--vermelho-escuro);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .logo-fallback span {
+      font-size: 6.2px;
+      font-weight: 700;
+      color: #5c4d42;
+      line-height: 1.1;
+      text-align: center;
+      margin-top: 1px;
+    }
+
+    .folhas-extras {
+      display: none;
+    }
+
+    @media screen and (max-width: 780px) {
+      .folha-cartao {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .vinco-dobra {
+        width: 100%;
+        height: 24px;
+        left: 0;
+        margin: 2px 0;
+        border-left: none;
+        border-top: 2px dashed #7a6a5e;
+      }
+
+      .vinco-dobra span {
+        writing-mode: horizontal-tb;
+        transform: none;
+        left: 0;
+        top: -12px;
+      }
+    }
+
+    /* --- IMPRESSÃO PARA DOBRAR (8,56 cm × 5,4 cm cada lado) --- */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        --creme-fundo: #ffffff;
+        --bege-borda: #e2d3be;
+        --faixa-rodape: #f7f3ed;
+        --texto-escuro: #111111;
+        background: #ffffff;
+        padding: 0;
+        gap: 0;
+      }
+
+      body.imprimir-4-copias .folhas-extras {
+        display: flex;
+        flex-direction: column;
+        gap: 6mm;
+        margin-top: 6mm;
+      }
+
+      .no-print,
+      .vinco-dobra span {
+        display: none !important;
+      }
+
+      .folha-cartao {
+        flex-direction: row;
+        gap: 0;
+        align-items: center;
+        padding: 0;
+      }
+
+      .vinco-dobra {
+        width: 0;
+        left: 0;
+        margin: 0;
+        border-left: 1.5px dashed #555;
+        height: 5.4cm;
+        flex-shrink: 0;
+      }
+
+      .cartao {
+        width: 8.56cm;
+        height: 5.4cm;
+        flex-shrink: 0;
+        box-shadow: none;
+        border: 1px dashed #b5a798;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cartao.frente {
+        border-radius: 3mm 0 0 3mm;
+        border-right: none;
+      }
+
+      .cartao.verso {
+        border-radius: 0 3mm 3mm 0;
+        border-left: none;
+      }
+
+      .frente-topo {
+        padding: 2mm 3.8mm;
+        gap: 0.7mm;
+      }
+
+      .selo-emergencia {
+        font-size: 6.3px;
+        padding: 0.3mm 1.5mm;
+      }
+
+      .sirene {
+        width: 5.5mm;
+        height: 5.5mm;
+      }
+
+      .frente-base {
+        padding: 1.8mm 3.5mm;
+      }
+
+      .frente-texto {
+        margin-top: 0;
+        font-size: 11px;
+        line-height: 1.3;
+        max-width: 52%;
+      }
+
+      .titulo-editavel {
+        font-size: 14.5px;
+        line-height: 1.15;
+      }
+
+      .subtitulo-editavel {
+        font-size: 10.2px;
+      }
+
+      .ilustracao-pets-box {
+        width: 37mm;
+        top: 1mm;
+        bottom: 1mm;
+        right: 2mm;
+      }
+
+      .pets-logo-container,
+      .ilustracao-pets-img {
+        padding-bottom: 0;
+        gap: 0.5mm;
+      }
+
+      .verso {
+        padding: 2mm;
+      }
+
+      .patinhas-topo {
+        top: 1.2mm;
+        right: 2.2mm;
+        gap: 1mm;
+      }
+
+      .pata-svg {
+        width: 3mm;
+        height: 3mm;
+      }
+
+      .secao-contatos {
+        padding: 1.6mm 3mm 1mm 3mm;
+        gap: 1.2mm;
+      }
+
+      .verso-cabecalho {
+        font-size: 6.8px;
+        margin-bottom: 0.2mm;
+      }
+
+      .contato-bloco {
+        gap: 0.8mm;
+        padding-bottom: 0.8mm;
+      }
+
+      .campo-linha {
+        gap: 1.2mm;
+      }
+
+      .campo-linha label,
+      .campo-linha input {
+        font-size: 7.7px;
+      }
+
+      .campo-linha label {
+        min-width: 14.5mm;
+      }
+
+      .nota-textarea {
+        font-size: 7.1px;
+        line-height: 1.2;
+        min-height: 4.5mm;
+      }
+
+      .divisor-petsitter {
+        padding: 1.4mm 2.8mm 1.6mm 3mm;
+        gap: 1.8mm;
+      }
+
+      .petsitter-cabecalho h3 {
+        font-size: 7.8px;
+      }
+
+      .petsitter-subtitulo {
+        font-size: 6.7px;
+      }
+
+      .petsitter-info .campo-linha label {
+        min-width: 12.5mm;
+        font-size: 7.1px;
+      }
+
+      .petsitter-info .campo-linha label.icone-rede {
+        min-width: 3.2mm;
+      }
+
+      .petsitter-info .campo-linha label.icone-rede svg {
+        width: 2.6mm;
+        height: 2.6mm;
+      }
+
+      .petsitter-info .campo-linha input {
+        font-size: 7.1px;
+        border-bottom: none;
+      }
+
+      .logo-box {
+        padding-left: 1.8mm;
+      }
+
+      .logo-marca,
+      .logo-fallback {
+        width: 19.5mm;
+        height: 15.5mm;
+        padding: 0.5mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAINEL DE CONTROLE -->
+  <div class="painel-controle no-print">
+    <h4>1. Escolha os Animais / Ilustrações da Frente</h4>
+
+    <div class="atalhos-grupos">
+      <div class="atalho-grupo">
+        <span class="atalho-grupo-label">Individuais</span>
+        <div class="atalhos-pet">
+          <button type="button" data-tipo="1-cachorro"
+            onclick="aplicarPreset('1-cachorro', 'MEU CACHORRO', 'ESTÁ SOZINHO EM CASA!')">🐶 1 Cachorro</button>
+          <button type="button" data-tipo="1-gato"
+            onclick="aplicarPreset('1-gato', 'MEU GATO', 'ESTÁ SOZINHO EM CASA!')">🐱 1 Gato</button>
+          <button type="button" data-tipo="1-passaro"
+            onclick="aplicarPreset('1-passaro', 'MEU PÁSSARO', 'ESTÁ SOZINHO EM CASA!')">🐦 1 Pássaro</button>
+          <button type="button" data-tipo="1-porquinho"
+            onclick="aplicarPreset('1-porquinho', 'MEU PORQUINHO', 'ESTÁ SOZINHO EM CASA!')">🐹 1 Porquinho</button>
+          <button type="button" data-tipo="1-tartaruga"
+            onclick="aplicarPreset('1-tartaruga', 'MINHA TARTARUGA', 'ESTÁ SOZINHA EM CASA!')">🐢 1 Tartaruga</button>
+        </div>
+      </div>
+
+      <div class="atalho-grupo">
+        <span class="atalho-grupo-label">Duplas</span>
+        <div class="atalhos-pet">
+          <button type="button" data-tipo="2-cachorros"
+            onclick="aplicarPreset('2-cachorros', 'MEUS CACHORROS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐶 2 Cachorros</button>
+          <button type="button" data-tipo="2-gatos"
+            onclick="aplicarPreset('2-gatos', 'MEUS GATOS', 'ESTÃO SOZINHOS EM CASA!')">🐱🐱 2 Gatos</button>
+          <button type="button" data-tipo="2-passaros"
+            onclick="aplicarPreset('2-passaros', 'MEUS PÁSSAROS', 'ESTÃO SOZINHOS EM CASA!')">🐦🐦 2 Pássaros</button>
+          <button type="button" data-tipo="2-porquinhos"
+            onclick="aplicarPreset('2-porquinhos', 'MEUS PORQUINHOS', 'ESTÃO SOZINHOS EM CASA!')">🐹🐹 2 Porquinhos</button>
+          <button type="button" data-tipo="cachorro-gato"
+            onclick="aplicarPreset('cachorro-gato', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐱 Cachorro e Gato</button>
+          <button type="button" data-tipo="cachorro-passaro"
+            onclick="aplicarPreset('cachorro-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐶🐦 Cachorro e Pássaro</button>
+          <button type="button" data-tipo="gato-passaro"
+            onclick="aplicarPreset('gato-passaro', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐱🐦 Gato e Pássaro</button>
+        </div>
+      </div>
+
+      <div class="atalho-grupo">
+        <span class="atalho-grupo-label">Grupo</span>
+        <div class="atalhos-pet">
+          <button type="button" data-tipo="varios-pets"
+            onclick="aplicarPreset('varios-pets', 'MEUS ANIMAIS', 'ESTÃO SOZINHOS EM CASA!')">🐾 Todos os Animais</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-personalizado">
+      <textarea id="inputNomePet" aria-label="Nomes dos animais"
+        placeholder="Digite os nomes (use Enter para quebrar linha, ex: THOR&#10;THOR, LUNA, TICO E PIPOCA)"
+        oninput="atualizarTextoLivre()"></textarea>
+      <div class="controles-laterais">
+        <select id="selectIcone" aria-label="Selecionar ilustração" onchange="atualizarIconeManual()">
+          <option value="auto">Ilustração automática pelo texto</option>
+          <option value="1-cachorro">1 Cachorro</option>
+          <option value="2-cachorros">2 Cachorros</option>
+          <option value="1-gato">1 Gato</option>
+          <option value="2-gatos">2 Gatos</option>
+          <option value="1-passaro">1 Pássaro</option>
+          <option value="2-passaros">2 Pássaros</option>
+          <option value="1-porquinho">1 Porquinho</option>
+          <option value="2-porquinhos">2 Porquinhos</option>
+          <option value="1-tartaruga">1 Tartaruga</option>
+          <option value="cachorro-gato">Cachorro e Gato</option>
+          <option value="cachorro-passaro">Cachorro e Pássaro</option>
+          <option value="gato-passaro">Gato e Pássaro</option>
+          <option value="varios-pets">Todos os Animais</option>
+        </select>
+        <select id="selectConcordancia" aria-label="Selecionar concordância" onchange="atualizarTextoLivre()">
+          <option value="ESTÁ SOZINHO EM CASA!">1 Macho (sozinho)</option>
+          <option value="ESTÁ SOZINHA EM CASA!">1 Fêmea (sozinha)</option>
+          <option value="ESTÃO SOZINHOS EM CASA!">+ de 1 (sozinhos)</option>
+          <option value="ESTÃO SOZINHAS EM CASA!">Fêmeas (sozinhas)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="opcoes-extras">
+      <label class="toggle-campo">
+        <input type="checkbox" id="toggleEmergencia" onchange="alternarNotaEmergencia()">
+        Incluir nota com quebra de linha (medicação, chave, veterinário, cuidados)
+      </label>
+      <textarea id="inputNotaEmergencia" aria-label="Nota de emergência"
+        placeholder="Digite várias palavras ou use Enter para quebrar linha (ex: Toma remédio às 20h · Chave reserva com o porteiro&#10;Vet Dr. Paulo: (11) 99999-0000 · Alergia a frango)"
+        oninput="sincronizarNotaEmergencia()"></textarea>
+      <label class="toggle-campo">
+        <input type="checkbox" id="toggleQuatroCopias" onchange="alternarQuatroCopias()">
+        Imprimir 4 cópias na mesma folha A4 (com guia de recorte)
+      </label>
+    </div>
+
+    <p class="dica-dobra">
+      <strong>2. Tamanho exato de cada lado: 8,56 cm × 5,4 cm.</strong> A frase da frente tem margem superior compacta
+      para aproximar-se da faixa vermelha, e o campo de notas permite várias linhas antes de imprimir ou dobrar.
+    </p>
+
+    <div class="acoes-painel">
+      <button type="button" class="btn-secundario" onclick="resetarFrente()">Resetar frente</button>
+      <button type="button" class="btn-secundario" onclick="limparCamposPreenchidos()">Limpar campos do verso</button>
+      <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar PDF (8,56 × 5,4 cm cada
+        lado)</button>
+    </div>
+  </div>
+
+  <!-- CONJUNTO FRENTE + LINHA DE DOBRA + VERSO -->
+  <div class="folha-cartao">
+
+    <!-- FRENTE -->
+    <div class="cartao frente">
+      <div class="frente-topo">
+        <span class="selo-emergencia">EMERGÊNCIA PET</span>
+        <div class="titulo-linha">
+          <svg class="sirene" aria-hidden="true" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 46V28C18 20.268 24.268 14 32 14C39.732 14 46 20.268 46 28V46H18Z" fill="#D92B2B" />
+            <rect x="13" y="46" width="38" height="6" rx="3" fill="#E5B869" />
+            <rect x="30" y="24" width="4" height="11" rx="2" fill="white" />
+            <circle cx="32" cy="39" r="2.2" fill="white" />
+            <path d="M32 4V9M13 12L17 16M51 12L47 16M7 28H12M52 28H57" stroke="#E5B869" stroke-width="3"
+              stroke-linecap="round" />
+          </svg>
+          <textarea id="cartaoTitulo" aria-label="Título do cartão" class="titulo-editavel" rows="1"
+            oninput="sincronizarDoCartao()">MEU CACHORRO</textarea>
+        </div>
+        <input type="text" id="cartaoSubtitulo" aria-label="Subtítulo do cartão" class="subtitulo-editavel"
+          value="ESTÁ SOZINHO EM CASA!">
+      </div>
+
+      <div class="frente-base">
+        <p class="frente-texto">
+          Se algo me acontecer, por favor, contate as pessoas do verso.
+        </p>
+
+        <!-- ILUSTRAÇÃO APOIADA NA BORDA HORIZONTAL À DIREITA -->
+        <div class="ilustracao-pets-box" id="boxPets">
+          <div class="mureta-apoio"></div>
+          <div id="petsLogoContainer" class="pets-logo-container"></div>
+          <img id="imgPet" class="ilustracao-pets-img" alt="Ilustração do animal" style="display: none;">
+
+          <!-- 1. 1 Cachorro -->
+          <svg id="svg-1-cachorro" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M104 82C116 81 122 70 118 61" stroke="#2D231E" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M48 64C44 74 44 86 48 92H100C104 86 104 74 100 64C95 57 53 57 48 64Z" fill="#2D231E" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="74" cy="77" rx="15" ry="12" fill="#D9A77A"/>
+            <path d="M44 26C31 28 26 44 31 55C34 60 41 58 44 50Z" fill="#1E1714" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M104 26C117 28 122 44 117 55C114 60 107 58 104 50Z" fill="#1E1714" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M43 38C43 21 56 14 74 14C92 14 105 21 105 38C105 52 93 61 74 61C55 61 43 52 43 38Z" fill="#2D231E" stroke="#1E1714" stroke-width="2"/>
+            <ellipse cx="59" cy="29" rx="4.8" ry="3.4" transform="rotate(-10 59 29)" fill="#D9A77A"/>
+            <ellipse cx="89" cy="29" rx="4.8" ry="3.4" transform="rotate(10 89 29)" fill="#D9A77A"/>
+            <path d="M55 46C55 39 63 36 74 36C85 36 93 39 93 46C93 54 84 59 74 59C64 59 55 54 55 46Z" fill="#E6BE96" stroke="#1E1714" stroke-width="1.6"/>
+            <circle cx="59.5" cy="37" r="4.6" fill="#1E1714"/>
+            <circle cx="88.5" cy="37" r="4.6" fill="#1E1714"/>
+            <circle cx="61" cy="35.3" r="1.6" fill="#FFFFFF"/>
+            <circle cx="90" cy="35.3" r="1.6" fill="#FFFFFF"/>
+            <circle cx="58.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6"/>
+            <circle cx="87.2" cy="38.6" r="0.8" fill="#FFFFFF" opacity="0.6"/>
+            <path d="M68.5 41.5C68.5 39.5 79.5 39.5 79.5 41.5C79.5 44 76 46 74 46C72 46 68.5 44 68.5 41.5Z" fill="#1E1714"/>
+            <path d="M66.5 49.5C69 52.5 72.5 52.5 74 49.5C75.5 52.5 79 52.5 81.5 49.5" stroke="#1E1714" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M70 51.2C70 56.5 78 56.5 78 51.2Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.4"/>
+            <path d="M52 60C64 65 84 65 96 60" stroke="#2D7DA6" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="74" cy="65.5" r="4.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.4"/>
+            <path d="M53 76C53 73 65 73 65 76V90C65 92 63 93 59 93C55 93 53 92 53 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.8"/>
+            <path d="M83 76C83 73 95 73 95 76V90C95 92 93 93 89 93C85 93 83 92 83 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.8"/>
+          </svg>
+
+          <!-- 2. 2 Cachorros -->
+          <svg id="svg-2-cachorros" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 82C11 80 9 72 13 65" stroke="#B87D52" stroke-width="5" stroke-linecap="round"/>
+            <path d="M21 63C18 72 18 85 22 92H60C64 85 64 72 61 63Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="41" cy="77" rx="11" ry="10" fill="#ECC7A1"/>
+            <path d="M20 34C11 36 8 49 12 57C14 61 19 59 21 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M62 34C71 36 74 49 70 57C68 61 63 59 61 52Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.9"/>
+            <ellipse cx="41" cy="49" rx="13" ry="9" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.4"/>
+            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714"/>
+            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714"/>
+            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
+            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="41" cy="45.5" rx="4" ry="2.6" fill="#1E1714"/>
+            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M25 61C34 65 48 65 57 61" stroke="#C82828" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
+            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.7"/>
+            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#ECC7A1" stroke="#1E1714" stroke-width="1.7"/>
+
+            <path d="M128 82C135 80 137 72 133 65" stroke="#362C27" stroke-width="5" stroke-linecap="round"/>
+            <path d="M88 66C85 74 85 86 89 92H125C129 86 129 74 126 66Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="107" cy="79" rx="10" ry="9" fill="#D9A77A"/>
+            <path d="M86 38C78 40 75 52 79 59C81 63 85 61 87 55Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M128 38C136 40 139 52 135 59C133 63 129 61 127 55Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M86 46C86 33 95 29 107 29C119 29 128 33 128 46C128 57 119 64 107 64C95 64 86 57 86 46Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9"/>
+            <ellipse cx="97" cy="39" rx="3.4" ry="2.4" fill="#D9A77A"/>
+            <ellipse cx="117" cy="39" rx="3.4" ry="2.4" fill="#D9A77A"/>
+            <ellipse cx="107" cy="53" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4"/>
+            <circle cx="97.5" cy="45.5" r="3.4" fill="#1E1714"/>
+            <circle cx="116.5" cy="45.5" r="3.4" fill="#1E1714"/>
+            <circle cx="98.7" cy="44.2" r="1.2" fill="#FFFFFF"/>
+            <circle cx="117.7" cy="44.2" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="107" cy="49.5" rx="3.8" ry="2.5" fill="#1E1714"/>
+            <path d="M102 55C104.5 57.5 109.5 57.5 112 55" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M91 64C100 68 114 68 123 64" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="107" cy="68" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
+            <path d="M92 78C92 75 101 75 101 78V90C101 92 99 93 96.5 93C94 93 92 92 92 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+            <path d="M113 78C113 75 122 75 122 78V90C122 92 120 93 117.5 93C115 93 113 92 113 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+          </svg>
+
+          <!-- 3. 1 Gato -->
+          <svg id="svg-1-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#1E1714" stroke-width="9" stroke-linecap="round"/>
+            <path d="M98 88C116 88 123 73 117 61C113 54 105 56 107 63" stroke="#FFF6E8" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M49 62C44 72 45 85 50 92H98C103 85 104 72 99 62Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="74" cy="76" rx="13" ry="11" fill="#FFFFFF"/>
+            <path d="M44 33L39 12L60 22Z" fill="#F2A65A" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M46 30L43 18L55 24Z" fill="#F6B4C0"/>
+            <path d="M104 33L109 12L88 22Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M102 30L105 18L93 24Z" fill="#F6B4C0"/>
+            <path d="M40 40C40 25 54 19 74 19C94 19 108 25 108 40C108 54 94 63 74 63C54 63 40 54 40 40Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="2"/>
+            <path d="M42 36C43 24 55 20 66 20C62 29 53 35 42 36Z" fill="#F2A65A" opacity="0.9"/>
+            <ellipse cx="52" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55"/>
+            <ellipse cx="96" cy="49" rx="5" ry="3" fill="#F6B4C0" opacity="0.55"/>
+            <circle cx="58" cy="41" r="6" fill="#4E9460"/>
+            <circle cx="90" cy="41" r="6" fill="#4E9460"/>
+            <ellipse cx="58" cy="41" rx="2.7" ry="4.2" fill="#1E1714"/>
+            <ellipse cx="90" cy="41" rx="2.7" ry="4.2" fill="#1E1714"/>
+            <circle cx="59.8" cy="39.2" r="1.6" fill="#FFFFFF"/>
+            <circle cx="91.8" cy="39.2" r="1.6" fill="#FFFFFF"/>
+            <path d="M71 46.5H77L74 50Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M68 52C70.5 54.5 73.5 54 74 51C74.5 54 77.5 54.5 80 52" stroke="#1E1714" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M26 42L42 44M26 48L42 48M122 42L106 44M122 48L106 48" stroke="#1E1714" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M53 62C65 66 83 66 95 62" stroke="#A81010" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="74" cy="66.5" r="3.4" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
+            <path d="M55 77C55 74 66 74 66 77V90C66 92 64 93 60.5 93C57 93 55 92 55 90Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="1.8"/>
+            <path d="M82 77C82 74 93 74 93 77V90C93 92 91 93 87.5 93C84 93 82 92 82 90Z" fill="#FFF6E8" stroke="#1E1714" stroke-width="1.8"/>
+          </svg>
+
+          <!-- 4. 2 Gatos -->
+          <svg id="svg-2-gatos" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 84C13 84 10 74 14 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M23 62C20 71 20 84 24 92H59C63 84 63 71 60 62Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="41.5" cy="76" rx="10" ry="9" fill="#FFF3DF"/>
+            <path d="M21 36L17 18L33 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M62 36L66 18L50 27Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M18 44C18 30 28 25 41.5 25C55 25 65 30 65 44C65 55 55 62 41.5 62C28 62 18 55 18 44Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9"/>
+            <path d="M38 26V31M41.5 25.5V32M45 26V31" stroke="#C87528" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="41.5" cy="49" rx="11" ry="7.5" fill="#FFF3DF"/>
+            <circle cx="32" cy="41.5" r="4" fill="#4E9460"/>
+            <circle cx="51" cy="41.5" r="4" fill="#4E9460"/>
+            <ellipse cx="32" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <ellipse cx="51" cy="41.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <circle cx="33.1" cy="40.3" r="1.1" fill="#FFFFFF"/>
+            <circle cx="52.1" cy="40.3" r="1.1" fill="#FFFFFF"/>
+            <path d="M39 46H44L41.5 48.8Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1"/>
+            <path d="M10 43L20 44.5M10 48L20 48M63 43L72 44.5M63 48L72 48" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M27 77C27 74 35 74 35 77V90C35 92 33 93 31 93C29 93 27 92 27 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+            <path d="M48 77C48 74 56 74 56 77V90C56 92 54 93 52 93C50 93 48 92 48 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+
+            <path d="M126 84C135 84 138 74 134 66" stroke="#8C99AE" stroke-width="5" stroke-linecap="round"/>
+            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#EDF2F7"/>
+            <path d="M87 39L83 22L98 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M127 39L131 22L116 30Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z" fill="#8C99AE" stroke="#1E1714" stroke-width="1.9"/>
+            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#EDF2F7"/>
+            <circle cx="97.5" cy="44.5" r="4" fill="#E3B94B"/>
+            <circle cx="116.5" cy="44.5" r="4" fill="#E3B94B"/>
+            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
+            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
+            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#F29CB0" stroke="#1E1714" stroke-width="1.1"/>
+            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#EDF2F7" stroke="#1E1714" stroke-width="1.6"/>
+            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#EDF2F7" stroke="#1E1714" stroke-width="1.6"/>
+          </svg>
+
+          <!-- 5. Cachorro e Gato -->
+          <svg id="svg-cachorro-gato" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 82C12 80 10 72 14 65" stroke="#362C27" stroke-width="5" stroke-linecap="round"/>
+            <path d="M22 63C19 72 19 85 23 92H59C63 85 63 72 60 63Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="41" cy="77" rx="10" ry="9" fill="#D9A77A"/>
+            <path d="M20 35C11 37 8 50 12 57C14 61 19 59 21 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M62 35C71 37 74 50 70 57C68 61 63 59 61 53Z" fill="#1E1714" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M19 42C19 29 29 24 41 24C53 24 63 29 63 42C63 54 54 61 41 61C28 61 19 54 19 42Z" fill="#362C27" stroke="#1E1714" stroke-width="1.9"/>
+            <ellipse cx="31" cy="35" rx="3.4" ry="2.4" fill="#D9A77A"/>
+            <ellipse cx="51" cy="35" rx="3.4" ry="2.4" fill="#D9A77A"/>
+            <ellipse cx="41" cy="49" rx="12.5" ry="8.5" fill="#D9A77A" stroke="#1E1714" stroke-width="1.4"/>
+            <circle cx="31.5" cy="41" r="3.5" fill="#1E1714"/>
+            <circle cx="50.5" cy="41" r="3.5" fill="#1E1714"/>
+            <circle cx="32.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
+            <circle cx="51.7" cy="39.7" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="41" cy="45.5" rx="3.8" ry="2.5" fill="#1E1714"/>
+            <path d="M36 51C38.5 53.5 43.5 53.5 46 51" stroke="#1E1714" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M25 61C34 65 48 65 57 61" stroke="#2D7DA6" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="41" cy="65.2" r="3.2" fill="#E5B869" stroke="#1E1714" stroke-width="1.2"/>
+            <path d="M26 77C26 74 35 74 35 77V90C35 92 33 93 30.5 93C28 93 26 92 26 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+            <path d="M47 77C47 74 56 74 56 77V90C56 92 54 93 51.5 93C49 93 47 92 47 90Z" fill="#D9A77A" stroke="#1E1714" stroke-width="1.7"/>
+
+            <path d="M126 84C135 84 138 74 134 66" stroke="#F0A14A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M89 64C86 73 86 85 90 92H124C128 85 128 73 125 64Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9" stroke-linejoin="round"/>
+            <ellipse cx="107" cy="77" rx="10" ry="9" fill="#FFF3DF"/>
+            <path d="M87 39L83 22L98 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M127 39L131 22L116 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M84 47C84 34 94 29 107 29C120 29 130 34 130 47C130 57 120 64 107 64C94 64 84 57 84 47Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.9"/>
+            <ellipse cx="107" cy="51.5" rx="11" ry="7.5" fill="#FFF3DF"/>
+            <circle cx="97.5" cy="44.5" r="4" fill="#4E9460"/>
+            <circle cx="116.5" cy="44.5" r="4" fill="#4E9460"/>
+            <ellipse cx="97.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <ellipse cx="116.5" cy="44.5" rx="1.8" ry="2.8" fill="#1E1714"/>
+            <circle cx="98.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
+            <circle cx="117.6" cy="43.3" r="1.1" fill="#FFFFFF"/>
+            <path d="M104.5 48.5H109.5L107 51.3Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1.1"/>
+            <path d="M76 46L86 47.5M76 51L86 51M128 46L138 47.5M128 51L138 51" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M93 78C93 75 101 75 101 78V90C101 92 99 93 97 93C95 93 93 92 93 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+            <path d="M113 78C113 75 121 75 121 78V90C121 92 119 93 117 93C115 93 113 92 113 90Z" fill="#FFF3DF" stroke="#1E1714" stroke-width="1.6"/>
+          </svg>
+
+          <!-- 6. Vários Animais: Cachorro, Gato, Tartaruga e Pássaro apoiados na borda -->
+          <svg id="svg-varios-pets" class="ilustracao-pets-svg" aria-hidden="true" viewBox="0 0 150 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 62C14 71 14 84 18 92H44C48 84 48 71 45 62Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <ellipse cx="31" cy="76" rx="8" ry="8" fill="#ECC7A1"/>
+            <path d="M14 40C7 42 5 52 9 58C11 61 15 59 16 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M48 40C55 42 57 52 53 58C51 61 47 59 46 54Z" fill="#8C5835" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M14 47C14 36 21 32 31 32C41 32 48 36 48 47C48 56 41 62 31 62C21 62 14 56 14 47Z" fill="#C98E60" stroke="#1E1714" stroke-width="1.8"/>
+            <ellipse cx="31" cy="52" rx="9.5" ry="6.5" fill="#ECC7A1"/>
+            <circle cx="24" cy="46" r="2.8" fill="#1E1714"/>
+            <circle cx="38" cy="46" r="2.8" fill="#1E1714"/>
+            <circle cx="25" cy="45" r="1" fill="#FFFFFF"/>
+            <circle cx="39" cy="45" r="1" fill="#FFFFFF"/>
+            <ellipse cx="31" cy="50" rx="3.2" ry="2" fill="#1E1714"/>
+            <path d="M27.5 54.5C29.5 56.5 32.5 56.5 34.5 54.5" stroke="#1E1714" stroke-width="1.4" stroke-linecap="round"/>
+
+            <path d="M56 60C53 69 53 84 57 92H85C89 84 89 69 86 60Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8" stroke-linejoin="round"/>
+            <ellipse cx="71" cy="75" rx="8.5" ry="9" fill="#FFF3DF"/>
+            <path d="M54 38L51 23L64 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M88 38L91 23L78 30Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M52 44C52 33 60 29 71 29C82 29 90 33 90 44C90 54 82 60 71 60C60 60 52 54 52 44Z" fill="#F0A14A" stroke="#1E1714" stroke-width="1.8"/>
+            <ellipse cx="71" cy="49" rx="9" ry="6" fill="#FFF3DF"/>
+            <circle cx="63.5" cy="42.5" r="3.2" fill="#4E9460"/>
+            <circle cx="78.5" cy="42.5" r="3.2" fill="#4E9460"/>
+            <ellipse cx="63.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714"/>
+            <ellipse cx="78.5" cy="42.5" rx="1.4" ry="2.2" fill="#1E1714"/>
+            <circle cx="64.5" cy="41.5" r="0.9" fill="#FFFFFF"/>
+            <circle cx="79.5" cy="41.5" r="0.9" fill="#FFFFFF"/>
+            <path d="M69 46.5H73L71 49Z" fill="#EE7A88" stroke="#1E1714" stroke-width="1"/>
+
+            <path d="M123 30L139 21L133 34Z" fill="#3B93C9" stroke="#1E1714" stroke-width="1.6" stroke-linejoin="round"/>
+            <ellipse cx="121" cy="24" rx="12" ry="9.5" fill="#5BC0EB" stroke="#1E1714" stroke-width="1.7"/>
+            <ellipse cx="118.5" cy="26.5" rx="6.5" ry="5" fill="#FFF6D6"/>
+            <path d="M132 22L139 24.5L132 27Z" fill="#F4A236" stroke="#1E1714" stroke-width="1.3" stroke-linejoin="round"/>
+            <circle cx="125.5" cy="21.5" r="2.1" fill="#1E1714"/>
+            <circle cx="126.2" cy="20.9" r="0.8" fill="#FFFFFF"/>
+
+            <ellipse cx="103" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5"/>
+            <ellipse cx="123" cy="91" rx="6.5" ry="3.2" fill="#78A868" stroke="#1E1714" stroke-width="1.5"/>
+            <circle cx="131" cy="84" r="5.5" fill="#89BA77" stroke="#1E1714" stroke-width="1.6"/>
+            <circle cx="132.8" cy="82.6" r="1.4" fill="#1E1714"/>
+            <circle cx="133.2" cy="82.2" r="0.5" fill="#FFFFFF"/>
+            <path d="M94 88C94 74 121 74 121 88Z" fill="#5A8F4E" stroke="#1E1714" stroke-width="1.8"/>
+            <path d="M101 78L107.5 83L114 78M107.5 83V88" stroke="#355E2C" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINHA DE DOBRA -->
+    <div class="vinco-dobra">
+      <span>DOBRAR AQUI</span>
+    </div>
+
+    <!-- VERSO -->
+    <div class="cartao verso">
+      <div class="verso-miolo">
+        <div class="patinhas-topo" aria-hidden="true">
+          <svg class="pata-svg" viewBox="0 0 24 24" fill="none">
+            <circle cx="7" cy="7" r="2.4" fill="#7A0909" />
+            <circle cx="12" cy="5.5" r="2.4" fill="#7A0909" />
+            <circle cx="17" cy="7" r="2.4" fill="#7A0909" />
+            <ellipse cx="12" cy="14" rx="5.5" ry="4.5" fill="#7A0909" />
+          </svg>
+          <svg class="pata-svg" viewBox="0 0 24 24" fill="none">
+            <circle cx="7" cy="7" r="2.4" fill="#C49A45" />
+            <circle cx="12" cy="5.5" r="2.4" fill="#C49A45" />
+            <circle cx="17" cy="7" r="2.4" fill="#C49A45" />
+            <ellipse cx="12" cy="14" rx="5.5" ry="4.5" fill="#C49A45" />
+          </svg>
+        </div>
+
+        <div class="secao-contatos">
+          <div class="verso-cabecalho"><span>Contatos de Emergência</span></div>
+          <div class="contato-bloco">
+            <div class="campo-linha">
+              <label for="contato1Nome">1º Contato:</label>
+              <input id="contato1Nome" type="text" class="campo-usuario" placeholder="">
+            </div>
+            <div class="campo-linha">
+              <label for="contato1Tel">Tel:</label>
+              <input id="contato1Tel" type="tel" class="campo-usuario" placeholder="">
+            </div>
+          </div>
+
+          <div class="contato-bloco">
+            <div class="campo-linha">
+              <label for="contato2Nome">2º Contato:</label>
+              <input id="contato2Nome" type="text" class="campo-usuario" placeholder="">
+            </div>
+            <div class="campo-linha">
+              <label for="contato2Tel">Tel:</label>
+              <input id="contato2Tel" type="tel" class="campo-usuario" placeholder="">
+            </div>
+          </div>
+
+          <div class="campo-linha nota-emergencia-linha" id="linhaNotaEmergencia">
+            <label for="campoNotaVerso">Nota:</label>
+            <textarea id="campoNotaVerso" class="nota-textarea campo-usuario" rows="2"
+              placeholder="Medicação, chave ou veterinário" oninput="sincronizarNotaDoCartao()"></textarea>
+          </div>
+        </div>
+
+        <div class="divisor-petsitter">
+          <div class="petsitter-info">
+            <div class="petsitter-cabecalho">
+              <h3>Tati Santi</h3>
+              <span class="petsitter-subtitulo">Cat Sitter | Pet Sitter</span>
+            </div>
+            <div class="campo-linha">
+              <label for="tatiWhatsapp" class="icone-rede" title="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+              </label>
+              <input id="tatiWhatsapp" type="tel" aria-label="WhatsApp Tati Santi" value="(011) 97620-3443">
+            </div>
+            <div class="campo-linha">
+              <label for="tatiInstagram" class="icone-rede" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </label>
+              <input id="tatiInstagram" type="text" aria-label="Instagram Tati Santi" value="@tatisanti.petsitter">
+            </div>
+            <div class="campo-linha">
+              <label for="tatiFacebook" class="icone-rede" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+              </label>
+              <input id="tatiFacebook" type="text" aria-label="Facebook Tati Santi" value="Tati Santi - Cat Sitter | Pet Sitter">
+            </div>
+          </div>
+
+          <div class="logo-box">
+            <img id="imgLogoTati" class="logo-marca" alt="Tati Santi Cat Sitter | Pet Sitter" style="display: none;">
+            <div id="fallbackLogoTati" class="logo-fallback" style="display: none;">
+              <strong>TATI SANTI</strong>
+              <span>Cat Sitter | Pet Sitter</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div id="folhasExtras" class="folhas-extras" aria-hidden="true"></div>
+
+  <script>
+    const TIPOS_PET = [
+      '1-cachorro',
+      '2-cachorros',
+      '1-gato',
+      '2-gatos',
+      '1-passaro',
+      '2-passaros',
+      '1-porquinho',
+      '2-porquinhos',
+      '1-tartaruga',
+      'cachorro-gato',
+      'cachorro-passaro',
+      'gato-passaro',
+      'varios-pets'
+    ];
+
+    const STICKERS_PRONTOS = {
+      '1-cachorro': 'sticker-1cachorro.png',
+      '2-cachorros': 'sticker-2cachorros.png',
+      '1-gato': 'sticker-1gato.png',
+      '2-gatos': 'sticker-2gatos.png',
+      '1-passaro': 'sticker-1passaro.png',
+      '2-passaros': 'sticker-2passaros.png',
+      '1-porquinho': 'sticker-1porquinho.png',
+      '2-porquinhos': 'sticker-2porquinhos.png',
+      '1-tartaruga': 'sticker-1tartaruga.png',
+      'cachorro-gato': 'sticker-cachorrogato.png',
+      'cachorro-passaro': 'sticker-cachorropassaro.png',
+      'gato-passaro': 'sticker-gatopassaro.png',
+      'varios-pets': 'sticker-todosanimais.png'
+    };
+
+    const ANIMAIS_LOGO = {
+      cachorro: { src: 'pet-cachorro.png', label: 'Cachorro', escala: 1 },
+      gato: { src: 'pet-gato.png', label: 'Gato', escala: 0.96 },
+      passaro: { src: 'pet-passaro.png', label: 'Pássaro', escala: 0.8 },
+      porquinho: { src: 'pet-porquinho.png', label: 'Porquinho-da-índia', escala: 0.62 },
+      tartaruga: { src: 'pet-tartaruga.png', label: 'Tartaruga', escala: 0.5 }
+    };
+
+    const PRESETS_COMBINACAO = {
+      '1-cachorro': { cachorro: 1, gato: 0, passaro: 0, porquinho: 0, tartaruga: 0 },
+      '2-cachorros': { cachorro: 2, gato: 0, passaro: 0, porquinho: 0, tartaruga: 0 },
+      '1-gato': { cachorro: 0, gato: 1, passaro: 0, porquinho: 0, tartaruga: 0 },
+      '2-gatos': { cachorro: 0, gato: 2, passaro: 0, porquinho: 0, tartaruga: 0 },
+      '1-passaro': { cachorro: 0, gato: 0, passaro: 1, porquinho: 0, tartaruga: 0 },
+      '2-passaros': { cachorro: 0, gato: 0, passaro: 2, porquinho: 0, tartaruga: 0 },
+      '1-porquinho': { cachorro: 0, gato: 0, passaro: 0, porquinho: 1, tartaruga: 0 },
+      '2-porquinhos': { cachorro: 0, gato: 0, passaro: 0, porquinho: 2, tartaruga: 0 },
+      '1-tartaruga': { cachorro: 0, gato: 0, passaro: 0, porquinho: 0, tartaruga: 1 },
+      'cachorro-gato': { cachorro: 1, gato: 1, passaro: 0, porquinho: 0, tartaruga: 0 },
+      'cachorro-passaro': { cachorro: 1, gato: 0, passaro: 1, porquinho: 0, tartaruga: 0 },
+      'gato-passaro': { cachorro: 0, gato: 1, passaro: 1, porquinho: 0, tartaruga: 0 },
+      'varios-pets': { cachorro: 1, gato: 1, passaro: 1, porquinho: 0, tartaruga: 1 }
+    };
+
+    let combinacaoPets = { ...PRESETS_COMBINACAO['1-cachorro'] };
+
+    function atualizarBadgesMontador() {
+      Object.keys(ANIMAIS_LOGO).forEach((animal) => {
+        const qtd = combinacaoPets[animal] || 0;
+        const qtdEl = document.getElementById(`qtd-${animal}`);
+        if (qtdEl) qtdEl.textContent = String(qtd);
+        const chip = document.querySelector(`.chip-pet[data-animal="${animal}"]`);
+        if (chip) chip.classList.toggle('ativo', qtd > 0);
+      });
+    }
+
+    function renderizarCombinacaoLogo(tipoFallback) {
+      const container = document.getElementById('petsLogoContainer');
+      const imgEl = document.getElementById('imgPet');
+      const lista = [];
+
+      Object.keys(ANIMAIS_LOGO).forEach((animal) => {
+        const qtd = Math.max(0, Math.min(3, combinacaoPets[animal] || 0));
+        for (let i = 0; i < qtd; i += 1) {
+          lista.push(animal);
+        }
+      });
+
+      atualizarBadgesMontador();
+      document.querySelectorAll('.ilustracao-pets-svg').forEach((svg) => {
+        svg.style.display = 'none';
+      });
+      imgEl.style.display = 'none';
+
+      if (lista.length === 0) {
+        container.innerHTML = '';
+        const svgEl = document.getElementById(`svg-${tipoFallback || '1-cachorro'}`);
+        if (svgEl) svgEl.style.display = 'block';
+        return;
+      }
+
+      const total = lista.length;
+      const baseMaxH = total === 1 ? 92 : total === 2 ? 84 : total === 3 ? 76 : total === 4 ? 70 : 64;
+      const maxW = total === 1 ? 92 : total === 2 ? 48 : total === 3 ? 32 : total === 4 ? 24 : 19;
+
+      container.innerHTML = '';
+      lista.forEach((animal) => {
+        const cfg = ANIMAIS_LOGO[animal];
+        const img = document.createElement('img');
+        img.className = 'pet-logo-item';
+        img.src = cfg.src;
+        img.alt = cfg.label;
+        const escala = total === 1 ? 1 : cfg.escala;
+        img.style.maxHeight = `${Math.round(baseMaxH * escala)}%`;
+        img.style.maxWidth = `${maxW}%`;
+        img.onerror = () => {
+          container.innerHTML = '';
+          const svgEl = document.getElementById(`svg-${tipoFallback || '1-cachorro'}`);
+          if (svgEl) svgEl.style.display = 'block';
+        };
+        container.appendChild(img);
+      });
+    }
+
+    function alterarQtdAnimal(animal, delta) {
+      const atual = combinacaoPets[animal] || 0;
+      const proximo = Math.max(0, Math.min(3, atual + delta));
+      combinacaoPets[animal] = proximo;
+      document.getElementById('selectIcone').value = 'custom';
+      document.querySelectorAll('.atalhos-pet button').forEach((btn) => btn.classList.remove('ativo'));
+      document.getElementById('petsLogoContainer').style.display = 'flex';
+      renderizarCombinacaoLogo('varios-pets');
+      salvarEstado();
+    }
+
+    function exibirIconePet(tipo) {
+      const tipoValido = TIPOS_PET.includes(tipo) ? tipo : '1-cachorro';
+      if (PRESETS_COMBINACAO[tipoValido]) {
+        combinacaoPets = { ...PRESETS_COMBINACAO[tipoValido] };
+      }
+
+      document.querySelectorAll('.atalhos-pet button').forEach((btn) => {
+        btn.classList.toggle('ativo', btn.dataset.tipo === tipoValido);
+      });
+
+      const stickerSrc = STICKERS_PRONTOS[tipoValido];
+      const imgEl = document.getElementById('imgPet');
+      const container = document.getElementById('petsLogoContainer');
+
+      if (stickerSrc) {
+        atualizarBadgesMontador();
+        document.querySelectorAll('.ilustracao-pets-svg').forEach((svg) => {
+          svg.style.display = 'none';
+        });
+        container.innerHTML = '';
+        container.style.display = 'none';
+
+        if (imgEl.getAttribute('src') === stickerSrc && imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.style.display = 'block';
+          return;
+        }
+        imgEl.onload = () => {
+          imgEl.style.display = 'block';
+        };
+        imgEl.onerror = () => {
+          imgEl.style.display = 'none';
+          container.style.display = 'flex';
+          renderizarCombinacaoLogo(tipoValido);
+        };
+        imgEl.src = stickerSrc;
+        return;
+      }
+
+      container.style.display = 'flex';
+      renderizarCombinacaoLogo(tipoValido);
+    }
+
+    function configurarLogoTati() {
+      const imgLogo = document.getElementById('imgLogoTati');
+      const fallback = document.getElementById('fallbackLogoTati');
+
+      imgLogo.onload = () => {
+        imgLogo.style.display = 'block';
+        fallback.style.display = 'none';
+      };
+      imgLogo.onerror = () => {
+        imgLogo.style.display = 'none';
+        fallback.style.display = 'flex';
+      };
+      imgLogo.src = 'logo.png';
+    }
+
+    function detectarTipoPeloTexto(texto, concordancia) {
+      const limpo = texto.toLowerCase();
+      const temTartaruga = /\btartaruga|\bjabuti|\bcágado|\bcagado/.test(limpo);
+      const temPassaro = /\bpássaro|\bpassaro|\bpássaros|\bpassaros|\bperiquito|\bcalopsita|\bave|\baves/.test(limpo);
+      const temPorquinho = /\bporquinho|\bporquinhos|\bhamster|\bhamsters|\bcobaia|\broedor/.test(limpo);
+      const temOutros = /\bcoelho|\boutros/.test(limpo);
+      const temGato = /\bgato|\bgatos|\bfelino|\bfelinos|\bmiau/.test(limpo);
+      const temCachorro = /\bcachorro|\bcachorros|\bcão|\bcães|\bdog|\bdogs/.test(limpo);
+      const temVarios = /\banimais|\bpets|\btodos|\bmeus\b|\bminhas\b/.test(limpo);
+      const separadores = (limpo.match(/,| e | & |\n|\+/g) || []).length;
+      const pluralPorConcordancia = concordancia.startsWith('ESTÃO');
+
+      if (temOutros || temVarios || separadores >= 2) {
+        return 'varios-pets';
+      }
+      if (temGato && temCachorro) {
+        return 'cachorro-gato';
+      }
+      if (temCachorro && temPassaro) {
+        return 'cachorro-passaro';
+      }
+      if (temGato && temPassaro) {
+        return 'gato-passaro';
+      }
+      if (temPorquinho && !temCachorro && !temGato && !temPassaro && !temTartaruga) {
+        return separadores >= 1 || pluralPorConcordancia ? '2-porquinhos' : '1-porquinho';
+      }
+      if (temTartaruga && !temCachorro && !temGato && !temPassaro) {
+        return '1-tartaruga';
+      }
+      if (temPassaro) {
+        return separadores >= 1 || pluralPorConcordancia ? '2-passaros' : '1-passaro';
+      }
+      if (temGato) {
+        return separadores >= 1 || pluralPorConcordancia ? '2-gatos' : '1-gato';
+      }
+      if (temCachorro) {
+        return separadores >= 1 || pluralPorConcordancia ? '2-cachorros' : '1-cachorro';
+      }
+      if (separadores >= 1 || pluralPorConcordancia) {
+        return 'varios-pets';
+      }
+      return '1-cachorro';
+    }
+
+    function ajustarAlturaETamanho(texto, paraImpressao = false) {
+      const tituloEl = document.getElementById('cartaoTitulo');
+      const linhas = texto.split('\n');
+      const maiorLinha = linhas.reduce((max, linha) => Math.max(max, linha.trim().length), 0);
+
+      if (paraImpressao) {
+        if (linhas.length > 2 || maiorLinha > 20 || texto.length > 34) {
+          tituloEl.style.fontSize = '10.5px';
+        } else if (linhas.length === 2 || maiorLinha > 15 || texto.length > 20) {
+          tituloEl.style.fontSize = '12.5px';
+        } else {
+          tituloEl.style.fontSize = '14.5px';
+        }
+      } else if (linhas.length > 2 || maiorLinha > 20 || texto.length > 34) {
+        tituloEl.style.fontSize = '13.5px';
+      } else if (linhas.length === 2 || maiorLinha > 15 || texto.length > 20) {
+        tituloEl.style.fontSize = '16px';
+      } else {
+        tituloEl.style.fontSize = '19px';
+      }
+
+      tituloEl.style.height = 'auto';
+      tituloEl.style.height = `${tituloEl.scrollHeight}px`;
+    }
+
+    function ajustarAlturaNota() {
+      const notaEl = document.getElementById('campoNotaVerso');
+      const linhas = notaEl.value.split('\n');
+      if (linhas.length > 2 || notaEl.value.length > 85) {
+        notaEl.style.fontSize = '8px';
+      } else {
+        notaEl.style.fontSize = '8.8px';
+      }
+      notaEl.style.height = 'auto';
+      notaEl.style.height = `${Math.min(notaEl.scrollHeight, 36)}px`;
+    }
+
+    const STORAGE_KEY = 'tati_santi_cartao_emergencia_v1';
+
+    function salvarEstado() {
+      try {
+        const estado = {
+          titulo: document.getElementById('cartaoTitulo').value,
+          subtitulo: document.getElementById('cartaoSubtitulo').value,
+          nomePet: document.getElementById('inputNomePet').value,
+          icone: document.getElementById('selectIcone').value,
+          combinacaoPets: { ...combinacaoPets },
+          concordancia: document.getElementById('selectConcordancia').value,
+          toggleEmergencia: document.getElementById('toggleEmergencia').checked,
+          notaEmergencia: document.getElementById('inputNotaEmergencia').value,
+          toggleQuatroCopias: document.getElementById('toggleQuatroCopias').checked,
+          contato1Nome: document.getElementById('contato1Nome').value,
+          contato1Tel: document.getElementById('contato1Tel').value,
+          contato2Nome: document.getElementById('contato2Nome').value,
+          contato2Tel: document.getElementById('contato2Tel').value,
+          tatiWhatsapp: document.getElementById('tatiWhatsapp').value,
+          tatiInstagram: document.getElementById('tatiInstagram').value,
+          tatiFacebook: document.getElementById('tatiFacebook').value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+      } catch (_) {
+        // Ignora erro caso o navegador bloqueie localStorage
+      }
+    }
+
+    function restaurarEstado() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const estado = JSON.parse(raw);
+
+        if (typeof estado.titulo === 'string') document.getElementById('cartaoTitulo').value = estado.titulo;
+        if (typeof estado.subtitulo === 'string') document.getElementById('cartaoSubtitulo').value = estado.subtitulo;
+        if (typeof estado.nomePet === 'string') document.getElementById('inputNomePet').value = estado.nomePet;
+        if (typeof estado.icone === 'string') document.getElementById('selectIcone').value = estado.icone;
+        if (estado.combinacaoPets && typeof estado.combinacaoPets === 'object') {
+          combinacaoPets = { ...PRESETS_COMBINACAO['1-cachorro'], ...estado.combinacaoPets };
+        }
+        if (typeof estado.concordancia === 'string') document.getElementById('selectConcordancia').value = estado.concordancia;
+        if (typeof estado.toggleEmergencia === 'boolean') document.getElementById('toggleEmergencia').checked = estado.toggleEmergencia;
+        if (typeof estado.notaEmergencia === 'string') {
+          document.getElementById('inputNotaEmergencia').value = estado.notaEmergencia;
+          document.getElementById('campoNotaVerso').value = estado.notaEmergencia;
+        }
+        if (typeof estado.toggleQuatroCopias === 'boolean') document.getElementById('toggleQuatroCopias').checked = estado.toggleQuatroCopias;
+        if (typeof estado.contato1Nome === 'string') document.getElementById('contato1Nome').value = estado.contato1Nome;
+        if (typeof estado.contato1Tel === 'string') document.getElementById('contato1Tel').value = estado.contato1Tel;
+        if (typeof estado.contato2Nome === 'string') document.getElementById('contato2Nome').value = estado.contato2Nome;
+        if (typeof estado.contato2Tel === 'string') document.getElementById('contato2Tel').value = estado.contato2Tel;
+        if (typeof estado.tatiWhatsapp === 'string') document.getElementById('tatiWhatsapp').value = estado.tatiWhatsapp;
+        if (typeof estado.tatiInstagram === 'string') document.getElementById('tatiInstagram').value = estado.tatiInstagram;
+        if (typeof estado.tatiFacebook === 'string') document.getElementById('tatiFacebook').value = estado.tatiFacebook;
+
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function aplicarPreset(tipo, titulo, subtitulo) {
+      document.getElementById('cartaoTitulo').value = titulo;
+      document.getElementById('cartaoSubtitulo').value = subtitulo;
+      document.getElementById('inputNomePet').value = '';
+      document.getElementById('selectIcone').value = tipo;
+      const selectConcordancia = document.getElementById('selectConcordancia');
+      if ([...selectConcordancia.options].some((opt) => opt.value === subtitulo)) {
+        selectConcordancia.value = subtitulo;
+      }
+      exibirIconePet(tipo);
+      ajustarAlturaETamanho(titulo);
+      salvarEstado();
+    }
+
+    function atualizarIconeManual() {
+      const selecao = document.getElementById('selectIcone').value;
+      const texto = document.getElementById('cartaoTitulo').value;
+      const concordancia = document.getElementById('cartaoSubtitulo').value;
+
+      if (selecao === 'auto') {
+        exibirIconePet(detectarTipoPeloTexto(texto, concordancia));
+      } else if (selecao === 'custom') {
+        document.querySelectorAll('.atalhos-pet button').forEach((btn) => btn.classList.remove('ativo'));
+        renderizarCombinacaoLogo('varios-pets');
+      } else {
+        exibirIconePet(selecao);
+      }
+      salvarEstado();
+    }
+
+    function atualizarTextoLivre() {
+      const raw = document.getElementById('inputNomePet').value;
+      const concordancia = document.getElementById('selectConcordancia').value;
+      const tituloFinal = raw.trim() ? raw.toUpperCase() : 'MEU CACHORRO';
+
+      document.getElementById('cartaoTitulo').value = tituloFinal;
+      document.getElementById('cartaoSubtitulo').value = concordancia;
+      ajustarAlturaETamanho(tituloFinal);
+
+      if (document.getElementById('selectIcone').value === 'auto') {
+        exibirIconePet(detectarTipoPeloTexto(tituloFinal, concordancia));
+      }
+      salvarEstado();
+    }
+
+    function sincronizarDoCartao() {
+      const tituloEl = document.getElementById('cartaoTitulo');
+      const valor = tituloEl.value;
+      const concordancia = document.getElementById('cartaoSubtitulo').value;
+      document.getElementById('inputNomePet').value = valor === 'MEU CACHORRO' ? '' : valor;
+      ajustarAlturaETamanho(valor);
+
+      if (document.getElementById('selectIcone').value === 'auto') {
+        exibirIconePet(detectarTipoPeloTexto(valor, concordancia));
+      }
+      salvarEstado();
+    }
+
+    function alternarNotaEmergencia() {
+      const ativa = document.getElementById('toggleEmergencia').checked;
+      const linha = document.getElementById('linhaNotaEmergencia');
+      linha.classList.toggle('visivel', ativa);
+      if (ativa) {
+        sincronizarNotaEmergencia();
+      }
+      salvarEstado();
+    }
+
+    function sincronizarNotaEmergencia() {
+      const ativa = document.getElementById('toggleEmergencia').checked;
+      if (!ativa) {
+        salvarEstado();
+        return;
+      }
+      document.getElementById('campoNotaVerso').value = document.getElementById('inputNotaEmergencia').value;
+      ajustarAlturaNota();
+      salvarEstado();
+    }
+
+    function sincronizarNotaDoCartao() {
+      document.getElementById('inputNotaEmergencia').value = document.getElementById('campoNotaVerso').value;
+      ajustarAlturaNota();
+      salvarEstado();
+    }
+
+    function alternarQuatroCopias() {
+      const ativo = document.getElementById('toggleQuatroCopias').checked;
+      document.body.classList.toggle('imprimir-4-copias', ativo);
+      salvarEstado();
+    }
+
+    function prepararCopiasParaImpressao() {
+      const container = document.getElementById('folhasExtras');
+      container.innerHTML = '';
+      if (!document.getElementById('toggleQuatroCopias').checked) return;
+
+      const original = document.querySelector('.folha-cartao');
+      for (let i = 0; i < 3; i += 1) {
+        const clone = original.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        const origTextareas = original.querySelectorAll('textarea');
+        const cloneTextareas = clone.querySelectorAll('textarea');
+        origTextareas.forEach((ta, idx) => {
+          if (cloneTextareas[idx]) {
+            cloneTextareas[idx].value = ta.value;
+            cloneTextareas[idx].style.fontSize = ta.style.fontSize;
+            cloneTextareas[idx].style.height = ta.style.height;
+          }
+        });
+        const origInputs = original.querySelectorAll('input');
+        const cloneInputs = clone.querySelectorAll('input');
+        origInputs.forEach((inp, idx) => {
+          if (cloneInputs[idx]) cloneInputs[idx].value = inp.value;
+        });
+        container.appendChild(clone);
+      }
+    }
+
+    function formatarTelefone(valor) {
+      const digitos = valor.replace(/\D/g, '').slice(0, 11);
+      if (digitos.length <= 2) return digitos;
+      if (digitos.length <= 6) return `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+      if (digitos.length <= 10) return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 6)}-${digitos.slice(6)}`;
+      return `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
+    }
+
+    function resetarFrente() {
+      aplicarPreset('1-cachorro', 'MEU CACHORRO', 'ESTÁ SOZINHO EM CASA!');
+    }
+
+    function limparCamposPreenchidos() {
+      document.querySelectorAll('.campo-usuario').forEach((campo) => {
+        campo.value = '';
+      });
+      document.getElementById('inputNotaEmergencia').value = '';
+      ajustarAlturaNota();
+      salvarEstado();
+    }
+
+    window.addEventListener('beforeprint', () => {
+      ajustarAlturaETamanho(document.getElementById('cartaoTitulo').value, true);
+      ajustarAlturaNota();
+      prepararCopiasParaImpressao();
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.getElementById('folhasExtras').innerHTML = '';
+      ajustarAlturaETamanho(document.getElementById('cartaoTitulo').value, false);
+      ajustarAlturaNota();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      restaurarEstado();
+      alternarNotaEmergencia();
+      alternarQuatroCopias();
+      ajustarAlturaETamanho(document.getElementById('cartaoTitulo').value);
+      ajustarAlturaNota();
+      atualizarIconeManual();
+      configurarLogoTati();
+
+      ['contato1Tel', 'contato2Tel'].forEach((id) => {
+        const telEl = document.getElementById(id);
+        if (telEl) {
+          telEl.addEventListener('input', () => {
+            telEl.value = formatarTelefone(telEl.value);
+          });
+        }
+      });
+
+      document.querySelectorAll('.cartao input, .cartao textarea').forEach((el) => {
+        el.addEventListener('input', salvarEstado);
+      });
+    });
+  </script>
+
+</body>
+
+</html>
