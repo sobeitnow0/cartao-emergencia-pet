@@ -50,12 +50,30 @@
       gap: 14px;
     }
 
-    .painel-controle h4 {
+    .painel-controle h1.painel-titulo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--texto-escuro);
+      letter-spacing: 0.2px;
+    }
+
+    .painel-controle h2 {
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
       color: var(--vermelho-escuro);
       text-transform: uppercase;
       letter-spacing: 0.4px;
+    }
+
+    .painel-controle :is(button, select, input, textarea):focus-visible {
+      outline: 2px solid var(--vermelho-escuro);
+      outline-offset: 2px;
+    }
+
+    ::placeholder {
+      color: #6d6159;
+      opacity: 1;
     }
 
     .atalhos-grupos {
@@ -158,6 +176,83 @@
       gap: 6px;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .campo-modo-cor {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .campo-modo-cor select {
+      padding: 6px 10px;
+      border: 1.5px solid #ccc;
+      border-radius: 7px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    /* Modos de cor (Escala de cinza e Preto & Branco econômico) */
+    body.modo-cinza .cartao {
+      --vermelho-escuro: #2b2b2b;
+      --dourado-texto: #e6e6e6;
+      --creme-fundo: #ffffff;
+      --bege-borda: #d6d6d6;
+      --faixa-rodape: #efefef;
+      --texto-escuro: #111111;
+    }
+
+    body.modo-cinza .sirene,
+    body.modo-cinza .ilustracao-pets-box,
+    body.modo-cinza .logo-marca,
+    body.modo-cinza .patinhas-topo {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    body.modo-pb .cartao {
+      --vermelho-escuro: #000000;
+      --dourado-texto: #000000;
+      --creme-fundo: #ffffff;
+      --bege-borda: #ffffff;
+      --faixa-rodape: #ffffff;
+      --texto-escuro: #000000;
+    }
+
+    body.modo-pb .frente-topo {
+      background-color: #ffffff;
+      border-bottom: 2.5px solid #000000;
+    }
+
+    body.modo-pb .titulo-editavel,
+    body.modo-pb .subtitulo-editavel {
+      color: #000000;
+    }
+
+    body.modo-pb .selo-emergencia {
+      color: #000000;
+      border-color: #000000;
+    }
+
+    body.modo-pb .verso {
+      border: 1.5px solid #000000;
+    }
+
+    body.modo-pb .sirene,
+    body.modo-pb .ilustracao-pets-box,
+    body.modo-pb .logo-marca,
+    body.modo-pb .patinhas-topo {
+      filter: grayscale(100%) contrast(1.25);
+    }
+
+    .status-acao {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--vermelho-escuro);
+      min-height: 16px;
     }
 
     .opcoes-extras textarea {
@@ -1006,7 +1101,8 @@
 
   <!-- PAINEL DE CONTROLE -->
   <div class="painel-controle no-print">
-    <h4>1. Escolha os Animais / Ilustrações da Frente</h4>
+    <h1 class="painel-titulo">Cartão de Emergência Pet — Tati Santi</h1>
+    <h2>1. Escolha os Animais / Ilustrações da Frente</h2>
 
     <div class="atalhos-grupos">
       <div class="atalho-grupo">
@@ -1096,11 +1192,19 @@
         <input type="checkbox" id="toggleQuatroCopias" onchange="alternarQuatroCopias()">
         Imprimir 4 cópias na mesma folha A4 (com guia de recorte)
       </label>
+      <div class="campo-modo-cor">
+        <label for="selectModoCor">Modo de cor (pré-visualização e impressão):</label>
+        <select id="selectModoCor" onchange="alterarModoCor()">
+          <option value="colorido">Colorido (padrão)</option>
+          <option value="cinza">Escala de cinza (alto contraste)</option>
+          <option value="pb">Preto e branco econômico (P&amp;B)</option>
+        </select>
+      </div>
     </div>
 
     <p class="dica-dobra">
-      <strong>2. Tamanho exato de cada lado: 8,56 cm × 5,4 cm.</strong> A frase da frente tem margem superior compacta
-      para aproximar-se da faixa vermelha, e o campo de notas permite várias linhas antes de imprimir ou dobrar.
+      <strong>2. Tamanho exato de cada lado: 8,56 cm × 5,4 cm.</strong> Ao imprimir ou salvar em PDF, mantenha a escala em
+      <strong>100% (Tamanho real)</strong> e <strong>Gráficos de segundo plano</strong> ativados.
     </p>
 
     <div class="acoes-painel">
@@ -1109,6 +1213,7 @@
       <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar PDF (8,56 × 5,4 cm cada
         lado)</button>
     </div>
+    <span id="statusAcao" class="status-acao" aria-live="polite"></span>
   </div>
 
   <!-- CONJUNTO FRENTE + LINHA DE DOBRA + VERSO -->
@@ -1601,7 +1706,9 @@
       }
 
       document.querySelectorAll('.atalhos-pet button').forEach((btn) => {
-        btn.classList.toggle('ativo', btn.dataset.tipo === tipoValido);
+        const ativo = btn.dataset.tipo === tipoValido;
+        btn.classList.toggle('ativo', ativo);
+        btn.setAttribute('aria-pressed', String(ativo));
       });
 
       const stickerSrc = STICKERS_PRONTOS[tipoValido];
@@ -1747,6 +1854,7 @@
           toggleEmergencia: document.getElementById('toggleEmergencia').checked,
           notaEmergencia: document.getElementById('inputNotaEmergencia').value,
           toggleQuatroCopias: document.getElementById('toggleQuatroCopias').checked,
+          modoCor: document.getElementById('selectModoCor').value,
           contato1Nome: document.getElementById('contato1Nome').value,
           contato1Tel: document.getElementById('contato1Tel').value,
           contato2Nome: document.getElementById('contato2Nome').value,
@@ -1781,6 +1889,7 @@
           document.getElementById('campoNotaVerso').value = estado.notaEmergencia;
         }
         if (typeof estado.toggleQuatroCopias === 'boolean') document.getElementById('toggleQuatroCopias').checked = estado.toggleQuatroCopias;
+        if (typeof estado.modoCor === 'string') document.getElementById('selectModoCor').value = estado.modoCor;
         if (typeof estado.contato1Nome === 'string') document.getElementById('contato1Nome').value = estado.contato1Nome;
         if (typeof estado.contato1Tel === 'string') document.getElementById('contato1Tel').value = estado.contato1Tel;
         if (typeof estado.contato2Nome === 'string') document.getElementById('contato2Nome').value = estado.contato2Nome;
@@ -1886,6 +1995,23 @@
       salvarEstado();
     }
 
+    function alterarModoCor() {
+      const modo = document.getElementById('selectModoCor').value;
+      document.body.classList.toggle('modo-cinza', modo === 'cinza');
+      document.body.classList.toggle('modo-pb', modo === 'pb');
+      salvarEstado();
+    }
+
+    function anunciarStatus(msg) {
+      const el = document.getElementById('statusAcao');
+      if (!el) return;
+      el.textContent = msg;
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.textContent = '';
+      }, 2200);
+    }
+
     function prepararCopiasParaImpressao() {
       const container = document.getElementById('folhasExtras');
       container.innerHTML = '';
@@ -1923,6 +2049,7 @@
 
     function resetarFrente() {
       aplicarPreset('1-cachorro', 'MEU CACHORRO', 'ESTÁ SOZINHO EM CASA!');
+      anunciarStatus('Frente restaurada para o padrão.');
     }
 
     function limparCamposPreenchidos() {
@@ -1932,6 +2059,7 @@
       document.getElementById('inputNotaEmergencia').value = '';
       ajustarAlturaNota();
       salvarEstado();
+      anunciarStatus('Campos do verso limpos.');
     }
 
     window.addEventListener('beforeprint', () => {
@@ -1950,6 +2078,7 @@
       restaurarEstado();
       alternarNotaEmergencia();
       alternarQuatroCopias();
+      alterarModoCor();
       ajustarAlturaETamanho(document.getElementById('cartaoTitulo').value);
       ajustarAlturaNota();
       atualizarIconeManual();
