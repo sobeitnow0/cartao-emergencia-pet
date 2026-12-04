@@ -583,7 +583,7 @@
 
     .nota-emergencia-linha {
       display: none;
-      align-items: flex-start;
+      align-items: baseline;
     }
 
     .nota-emergencia-linha.visivel {
@@ -591,7 +591,7 @@
     }
 
     .nota-emergencia-linha label {
-      padding-top: 1px;
+      padding-top: 0;
     }
 
     .nota-textarea {
@@ -599,13 +599,13 @@
       border-bottom: 1px solid #594b43;
       background: transparent;
       font-family: 'Open Sans', sans-serif;
-      font-size: 8.8px;
+      font-size: 9.2px;
       font-weight: 600;
       color: #000;
       width: 100%;
-      min-height: 22px;
-      line-height: 1.22;
-      padding: 0 2px;
+      min-height: 15px;
+      line-height: 1.25;
+      padding: 1px 3px;
       resize: none;
       overflow: hidden;
       outline: none;
@@ -940,9 +940,10 @@
       }
 
       .nota-textarea {
-        font-size: 7.1px;
+        font-size: 7.4px;
         line-height: 1.2;
-        min-height: 4.5mm;
+        min-height: 3.2mm;
+        padding: 0.2mm 0.5mm;
       }
 
       .divisor-petsitter {
@@ -1408,7 +1409,7 @@
 
           <div class="campo-linha nota-emergencia-linha" id="linhaNotaEmergencia">
             <label for="campoNotaVerso">Nota:</label>
-            <textarea id="campoNotaVerso" class="nota-textarea campo-usuario" rows="2"
+            <textarea id="campoNotaVerso" class="nota-textarea campo-usuario" rows="1"
               placeholder="Medicação, chave ou veterinário" oninput="sincronizarNotaDoCartao()"></textarea>
           </div>
         </div>
@@ -1716,7 +1717,7 @@
       if (linhas.length > 2 || notaEl.value.length > 85) {
         notaEl.style.fontSize = '8px';
       } else {
-        notaEl.style.fontSize = '8.8px';
+        notaEl.style.fontSize = '9.2px';
       }
       notaEl.style.height = 'auto';
       notaEl.style.height = `${Math.min(notaEl.scrollHeight, 36)}px`;
