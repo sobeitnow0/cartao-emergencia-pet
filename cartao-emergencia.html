@@ -314,15 +314,20 @@
     /* Folha / Conjunto para dobrar */
     .folha-cartao {
       display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
       gap: 0;
       align-items: stretch;
       background: transparent;
       padding: 6px 0;
+      max-width: 100%;
+      overflow-x: auto;
     }
 
     .vinco-dobra {
       width: 24px;
       margin: 0 2px;
+      flex-shrink: 0;
       position: relative;
       display: flex;
       align-items: center;
@@ -349,6 +354,7 @@
     .cartao {
       width: var(--largura-cartao);
       height: var(--altura-cartao);
+      flex-shrink: 0;
       border-radius: 14px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
       overflow: hidden;
@@ -627,29 +633,29 @@
     }
 
     .secao-contatos {
-      padding: 7px 14px 4px 14px;
+      padding: 5px 12px 2px 12px;
       display: flex;
       flex-direction: column;
-      gap: 4.5px;
+      gap: 2.5px;
       z-index: 2;
     }
 
     .verso-cabecalho {
       font-family: 'Montserrat', sans-serif;
-      font-size: 8.5px;
+      font-size: 8.2px;
       font-weight: 800;
       color: var(--vermelho-escuro);
       text-transform: uppercase;
       letter-spacing: 0.4px;
-      margin-bottom: 1px;
+      margin-bottom: 0;
     }
 
     .contato-bloco {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding-bottom: 3.5px;
+      gap: 1.5px;
+      padding-bottom: 2px;
       border-bottom: 1px dashed rgba(122, 9, 9, 0.14);
     }
 
@@ -747,7 +753,7 @@
       width: 100%;
       border-top: 1.5px solid var(--vermelho-escuro);
       background-color: var(--faixa-rodape);
-      padding: 5.5px 12px 6.5px 14px;
+      padding: 4.5px 12px 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -759,7 +765,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 1px;
       min-width: 0;
     }
 
@@ -767,7 +773,7 @@
       display: flex;
       align-items: baseline;
       gap: 5px;
-      margin-bottom: 1px;
+      margin-bottom: 0.5px;
       flex-wrap: wrap;
     }
 
@@ -1026,18 +1032,18 @@
       }
 
       .secao-contatos {
-        padding: 1.6mm 3mm 1mm 3mm;
-        gap: 1.2mm;
+        padding: 1.2mm 2.8mm 0.6mm 2.8mm;
+        gap: 0.7mm;
       }
 
       .verso-cabecalho {
-        font-size: 6.8px;
-        margin-bottom: 0.2mm;
+        font-size: 6.5px;
+        margin-bottom: 0;
       }
 
       .contato-bloco {
-        gap: 0.8mm;
-        padding-bottom: 0.8mm;
+        gap: 0.4mm;
+        padding-bottom: 0.5mm;
       }
 
       .campo-linha {
@@ -1061,7 +1067,7 @@
       }
 
       .divisor-petsitter {
-        padding: 1.4mm 2.8mm 1.6mm 3mm;
+        padding: 1.1mm 2.8mm 2.2mm 3mm;
         gap: 1.8mm;
       }
 
@@ -1226,7 +1232,8 @@
     <div class="acoes-painel">
       <button type="button" class="btn-secundario" onclick="resetarFrente()">Resetar frente</button>
       <button type="button" class="btn-secundario" onclick="limparCamposPreenchidos()">Limpar campos do verso</button>
-      <button type="button" id="btnBaixarImagem" class="btn-secundario" onclick="baixarImagemCartao()">🖼️ Baixar Imagem (PNG)</button>
+      <button type="button" id="btnBaixarImagem" class="btn-secundario" onclick="baixarImagemCartao()">🖼️ Baixar Imagem
+        (JPG)</button>
       <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar PDF (8,56 × 5,4 cm cada
         lado)</button>
     </div>
@@ -2159,7 +2166,7 @@
       if (!folha) return;
 
       btn.disabled = true;
-      anunciarStatus('Gerando imagem PNG em alta resolução...');
+      anunciarStatus('Gerando imagem JPG em modo retrato...');
 
       try {
         const html2canvas = await carregarHtml2Canvas();
@@ -2171,8 +2178,24 @@
           onclone: (doc) => {
             const cloneFolha = doc.querySelector('.folha-cartao');
             if (!cloneFolha) return;
-            cloneFolha.style.padding = '10px';
+            cloneFolha.style.display = 'flex';
+            cloneFolha.style.flexDirection = 'column';
+            cloneFolha.style.alignItems = 'center';
+            cloneFolha.style.width = 'fit-content';
+            cloneFolha.style.maxWidth = 'none';
+            cloneFolha.style.overflow = 'visible';
+            cloneFolha.style.padding = '12px';
             cloneFolha.style.background = '#ffffff';
+
+            const vinco = cloneFolha.querySelector('.vinco-dobra');
+            if (vinco) {
+              vinco.style.width = '360px';
+              vinco.style.height = '0';
+              vinco.style.left = '0';
+              vinco.style.margin = '4px 0';
+              vinco.style.borderLeft = 'none';
+              vinco.style.borderTop = '2px dashed #7a6a5e';
+            }
             const seloDobra = cloneFolha.querySelector('.vinco-dobra span');
             if (seloDobra) seloDobra.style.display = 'none';
 
@@ -2198,16 +2221,16 @@
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = url;
-          link.download = 'cartao-emergencia-pet.png';
+          link.download = 'cartao-emergencia-pet.jpg';
           document.body.appendChild(link);
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          anunciarStatus('Imagem PNG baixada com sucesso!');
-        }, 'image/png');
+          anunciarStatus('Imagem JPG (modo retrato) baixada com sucesso!');
+        }, 'image/jpeg', 0.95);
       } catch (err) {
         if (err && err.name === 'SecurityError') {
-          anunciarStatus('Abra pelo link do GitHub Pages (ou servidor local) para baixar em PNG.');
+          anunciarStatus('Abra pelo link do GitHub Pages (ou servidor local) para baixar em JPG.');
         } else {
           anunciarStatus('Erro ao gerar imagem. Verifique sua conexão e tente novamente.');
         }
