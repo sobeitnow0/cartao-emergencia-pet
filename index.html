@@ -915,7 +915,7 @@
         gap: 0;
       }
 
-      body.imprimir-4-copias .folhas-extras {
+      body.imprimir-multiplas .folhas-extras {
         display: flex;
         flex-direction: column;
         gap: 6mm;
@@ -1209,10 +1209,15 @@
       <textarea id="inputNotaEmergencia" aria-label="Nota de emergência"
         placeholder="Digite várias palavras ou use Enter para quebrar linha (ex: Toma remédio às 20h · Chave reserva com o porteiro&#10;Vet Dr. Paulo: (11) 99999-0000 · Alergia a frango)"
         oninput="sincronizarNotaEmergencia()"></textarea>
-      <label class="toggle-campo">
-        <input type="checkbox" id="toggleQuatroCopias" onchange="alternarQuatroCopias()">
-        Imprimir 4 cópias na mesma folha A4 (com guia de recorte)
-      </label>
+      <div class="campo-modo-cor">
+        <label for="selectQtdCopias">Cópias na mesma folha A4 (com guia de recorte):</label>
+        <select id="selectQtdCopias" onchange="alterarQtdCopias()">
+          <option value="1">1 cópia</option>
+          <option value="2">2 cópias</option>
+          <option value="3">3 cópias</option>
+          <option value="4">4 cópias</option>
+        </select>
+      </div>
       <div class="campo-modo-cor">
         <label for="selectModoCor">Modo de cor (pré-visualização e impressão):</label>
         <select id="selectModoCor" onchange="alterarModoCor()">
@@ -1955,7 +1960,7 @@
           concordancia: document.getElementById('selectConcordancia').value,
           toggleEmergencia: document.getElementById('toggleEmergencia').checked,
           notaEmergencia: document.getElementById('inputNotaEmergencia').value,
-          toggleQuatroCopias: document.getElementById('toggleQuatroCopias').checked,
+          qtdCopias: document.getElementById('selectQtdCopias').value,
           modoCor: document.getElementById('selectModoCor').value,
           contato1Nome: document.getElementById('contato1Nome').value,
           contato1Tel: document.getElementById('contato1Tel').value,
@@ -1990,7 +1995,11 @@
           document.getElementById('inputNotaEmergencia').value = estado.notaEmergencia;
           document.getElementById('campoNotaVerso').value = estado.notaEmergencia;
         }
-        if (typeof estado.toggleQuatroCopias === 'boolean') document.getElementById('toggleQuatroCopias').checked = estado.toggleQuatroCopias;
+        if (typeof estado.qtdCopias === 'string') {
+          document.getElementById('selectQtdCopias').value = estado.qtdCopias;
+        } else if (estado.toggleQuatroCopias === true) {
+          document.getElementById('selectQtdCopias').value = '4';
+        }
         if (typeof estado.modoCor === 'string') document.getElementById('selectModoCor').value = estado.modoCor;
         if (typeof estado.contato1Nome === 'string') document.getElementById('contato1Nome').value = estado.contato1Nome;
         if (typeof estado.contato1Tel === 'string') document.getElementById('contato1Tel').value = estado.contato1Tel;
@@ -2091,9 +2100,9 @@
       salvarEstado();
     }
 
-    function alternarQuatroCopias() {
-      const ativo = document.getElementById('toggleQuatroCopias').checked;
-      document.body.classList.toggle('imprimir-4-copias', ativo);
+    function alterarQtdCopias() {
+      const qtd = parseInt(document.getElementById('selectQtdCopias').value, 10) || 1;
+      document.body.classList.toggle('imprimir-multiplas', qtd > 1);
       salvarEstado();
     }
 
@@ -2117,10 +2126,11 @@
     function prepararCopiasParaImpressao() {
       const container = document.getElementById('folhasExtras');
       container.innerHTML = '';
-      if (!document.getElementById('toggleQuatroCopias').checked) return;
+      const qtd = Math.max(1, Math.min(4, parseInt(document.getElementById('selectQtdCopias').value, 10) || 1));
+      if (qtd <= 1) return;
 
       const original = document.querySelector('.folha-cartao');
-      for (let i = 0; i < 3; i += 1) {
+      for (let i = 0; i < qtd - 1; i += 1) {
         const clone = original.cloneNode(true);
         clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
         const origTextareas = original.querySelectorAll('textarea');
@@ -2284,7 +2294,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       restaurarEstado();
       alternarNotaEmergencia();
-      alternarQuatroCopias();
+      alterarQtdCopias();
       alterarModoCor();
       ajustarAlturaETamanho(document.getElementById('cartaoTitulo').value);
       ajustarAlturaNota();
