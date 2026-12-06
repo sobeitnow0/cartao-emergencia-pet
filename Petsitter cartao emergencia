@@ -366,12 +366,13 @@
     .frente {
       display: flex;
       flex-direction: column;
+      border: 1px solid #e2d3be;
     }
 
     .frente-topo {
       background-color: var(--vermelho-escuro);
       min-height: 41%;
-      padding: 8px 16px;
+      padding: 8px 28px 8px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -392,7 +393,7 @@
       width: 23px;
       height: 23px;
       flex-shrink: 0;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .titulo-editavel {
@@ -435,21 +436,12 @@
 
     .selo-emergencia {
       position: absolute;
-      top: 7px;
-      right: 7px;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 7px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      top: 6px;
+      right: 6px;
+      width: 17px;
+      height: 78px;
       color: var(--dourado-texto);
-      border: 1px solid rgba(245, 201, 107, 0.55);
-      padding: 5px 2px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      text-align: center;
+      pointer-events: none;
     }
 
     .frente-base {
@@ -633,7 +625,7 @@
     }
 
     .secao-contatos {
-      padding: 5px 12px 2px 12px;
+      padding: 5px 12px 4px 12px;
       display: flex;
       flex-direction: column;
       gap: 2.5px;
@@ -965,8 +957,15 @@
       }
 
       .frente-topo {
-        padding: 2mm 3.8mm;
+        padding: 2mm 6.8mm 2mm 3.8mm;
         gap: 0.7mm;
+      }
+
+      .selo-emergencia {
+        top: 1.5mm;
+        right: 1.5mm;
+        width: 4.2mm;
+        height: 18.5mm;
       }
 
       .sirene {
@@ -1228,6 +1227,7 @@
     </p>
 
     <div class="acoes-painel">
+      <button type="button" class="btn-secundario" onclick="novoCartaoLimparTudo()">Novo cartão (limpar tudo)</button>
       <button type="button" class="btn-secundario" onclick="resetarFrente()">Resetar frente</button>
       <button type="button" class="btn-secundario" onclick="limparCamposPreenchidos()">Limpar campos do verso</button>
       <button type="button" id="btnBaixarImagem" class="btn-secundario" onclick="baixarImagemCartao()">🖼️ Baixar Imagem
@@ -1244,6 +1244,10 @@
     <!-- FRENTE -->
     <div class="cartao frente">
       <div class="frente-topo">
+        <svg class="selo-emergencia" viewBox="0 0 22 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emergência Pet">
+          <rect x="1" y="1" width="20" height="94" rx="10" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.2" />
+          <text x="11" y="48" fill="currentColor" font-family="Montserrat, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.8" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 11 48)">EMERGÊNCIA PET</text>
+        </svg>
         <div class="titulo-linha">
           <svg class="sirene" aria-hidden="true" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 46V28C18 20.268 24.268 14 32 14C39.732 14 46 20.268 46 28V46H18Z" fill="#D92B2B" />
@@ -2162,13 +2166,28 @@
       });
     }
 
+    function gerarNomeArquivoJpg() {
+      const bruto = (document.getElementById('cartaoTitulo')?.value || '').trim();
+      const limpo = bruto
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      if (!limpo || limpo === 'meu-cachorro') {
+        return 'cartao-emergencia-pet.jpg';
+      }
+      return `cartao-emergencia-${limpo.slice(0, 48)}.jpg`;
+    }
+
     async function baixarImagemCartao() {
       const btn = document.getElementById('btnBaixarImagem');
       const folha = document.querySelector('.folha-cartao');
       if (!folha) return;
 
+      const qtd = Math.max(1, Math.min(4, parseInt(document.getElementById('selectQtdCopias')?.value, 10) || 1));
       btn.disabled = true;
-      anunciarStatus('Gerando imagem JPG em modo retrato...');
+      anunciarStatus(`Gerando JPG (${qtd} ${qtd === 1 ? 'cópia' : 'cópias'}) em modo retrato...`);
 
       try {
         const html2canvas = await carregarHtml2Canvas();
@@ -2230,7 +2249,25 @@
           }
         });
 
-        canvas.toBlob((blob) => {
+        let finalCanvas = canvas;
+        if (qtd > 1) {
+          const cols = qtd >= 3 ? 2 : 1;
+          const rows = Math.ceil(qtd / cols);
+          const gap = 36;
+          finalCanvas = document.createElement('canvas');
+          finalCanvas.width = canvas.width * cols + gap * (cols + 1);
+          finalCanvas.height = canvas.height * rows + gap * (rows + 1);
+          const ctx = finalCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+          for (let i = 0; i < qtd; i += 1) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            ctx.drawImage(canvas, gap + c * (canvas.width + gap), gap + r * (canvas.height + gap));
+          }
+        }
+
+        finalCanvas.toBlob((blob) => {
           if (!blob) {
             anunciarStatus('Não foi possível gerar a imagem.');
             return;
@@ -2238,12 +2275,12 @@
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = url;
-          link.download = 'cartao-emergencia-pet.jpg';
+          link.download = gerarNomeArquivoJpg();
           document.body.appendChild(link);
           link.click();
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          anunciarStatus('Imagem JPG (modo retrato) baixada com sucesso!');
+          anunciarStatus(`Imagem ${gerarNomeArquivoJpg()} baixada!`);
         }, 'image/jpeg', 0.95);
       } catch (err) {
         if (err && err.name === 'SecurityError') {
@@ -2254,6 +2291,17 @@
       } finally {
         btn.disabled = false;
       }
+    }
+
+    function novoCartaoLimparTudo() {
+      aplicarPreset('1-cachorro', 'MEU CACHORRO', 'ESTÁ SOZINHO EM CASA!');
+      document.querySelectorAll('.campo-usuario').forEach((campo) => {
+        campo.value = '';
+      });
+      document.getElementById('inputNotaEmergencia').value = '';
+      ajustarAlturaNota();
+      salvarEstado();
+      anunciarStatus('Novo cartão pronto para preencher.');
     }
 
     function resetarFrente() {
